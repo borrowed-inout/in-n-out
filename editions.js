@@ -68,8 +68,8 @@ window.IN_N_OUT_EDITIONS = [
         "alt": "Tortoise — TNT"
       },
       {
-        "src": "./assets/covers/vol01_13_eastern_sounds.jpg",
-        "alt": "Yusef Lateef — Eastern Sounds"
+        "src": "./assets/covers/vol01_16_illusions.jpg",
+        "alt": "アーサー・ブライス — Illusions"
       },
       {
         "src": "./assets/covers/vol01_18_afro_harping.jpg",
