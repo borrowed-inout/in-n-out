@@ -471,9 +471,9 @@
         <!-- Diagram Footer: Legend + Auto Orbit Controls -->
         <div class="mt-2 pt-2 hairline-t flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono-meta" style="color:var(--muted);">
           <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-            <span><span style="color:var(--ink);">●</span> IN (14)</span>
-            <span><span style="color:var(--accent);">◎</span> OUT (8)</span>
-            <span>- - - 共鳴</span>
+            <span><span style="color:var(--ink);">●</span> 収録曲（22）</span>
+            <span><span style="color:var(--accent);">◎</span> 選択・磁場</span>
+            <span>- - - 共鳴の弦</span>
           </div>
           <div class="flex items-center gap-4">
             <button type="button" id="btnAuto" class="ctrl-link text-xs" style="color:var(--accent);">▶ 10s Orbit</button>
@@ -487,9 +487,9 @@
         <div class="flex flex-wrap items-baseline justify-between gap-2 pb-4 hairline-b">
           <div>
             <span class="font-upper text-xs sm:text-sm" style="color:var(--muted);">Complete Sequence</span>
-            <h2 class="text-lg sm:text-xl font-normal mt-1" style="color:var(--ink);">全22曲トラックリスト（IN 'N OUT）</h2>
+            <h2 class="text-lg sm:text-xl font-normal mt-1" style="color:var(--ink);">全22曲トラックリスト</h2>
           </div>
-          <span class="font-mono-meta" style="color:var(--muted);">IN 14 / OUT 8 · 105:19</span>
+          <span class="font-mono-meta" style="color:var(--muted);">22 TRACKS · 105:19</span>
         </div>
         <div id="tracklistFilterBar" class="hidden"></div>
         <div id="tracklistHost"></div>
@@ -512,29 +512,29 @@
     const PLAYLIST_EMBED_URL = "https://embed.music.apple.com/jp/playlist/in-n-out-vol-01-vibraphone-mist-spiral-reed/pl.u-zZ2LuZMX3DR";
 
     const TRACKS = [
- { order: 1, act: "Act I", io: "OUT", temp: "高温", artist: "吉村弘", name: "Creek", album: "GREEN", year: 1986, dur: "6:02", band: 0, url: "https://music.apple.com/jp/album/creek/1790519997?i=1790520001&uo=4", seam: "1曲目（起点）。日本の環境音楽の透明な水脈を置き、直後の Fuubutsushi へ空気の湿度を整える。", tex: "高田みどり・越智義朗と地続きにある1986年の静謐な音響。装飾を削いだ水音の気配が空間の温度を決める。" },
- { order: 2, act: "Act I", io: "IN", temp: "中温", artist: "Fuubutsushi", name: "Blue Rose", album: "Meridians", year: 2024, dur: "3:06", band: 0, url: "https://music.apple.com/jp/album/blue-rose/1753683559?i=1753683568&uo=4", seam: "吉村弘の余白を、日本語の「風物詩」を名乗る現代シカゴの四人組が直接引き継ぐ。", tex: "2024年作『Meridians』の0回未聴曲。柔らかな鍵盤と微細な打音が曇天の窓辺の光を思わせる。" },
- { order: 3, act: "Act I", io: "IN", temp: "王道", artist: "Tycho", name: "Cascade", album: "Past Is Prologue", year: 2004, dur: "3:58", band: 0, url: "https://music.apple.com/jp/album/cascade/1707556902?i=1707557183&uo=4", seam: "浮遊感に控えめなアナログビートと温かなベースを足して推進力を立ち上げる。", tex: "☆AlbLoved・0回未聴。テープの滲みと端正なシンセが心地よい一定の歩幅を作る。" },
- { order: 4, act: "Act I", io: "IN", temp: "中温", artist: "The Mercury Program", name: "The Secret to Quiet", album: "All the Suits Began to Fall Off", year: 2001, dur: "3:58", band: 1, url: "https://music.apple.com/jp/album/the-secret-to-quiet/1738676448?i=1738676454", seam: "Tycho の電子ビートが、乾いた生ドラムとヴィブラフォンの粒へ自然に置き換わる。", tex: "フロリダの音響ポストロック（0回未聴）。クリーンギターと木琴が静けさの中に硬質な骨格を通す。" },
- { order: 5, act: "Act I", io: "IN", temp: "王道", artist: "Tortoise", name: "The Equator", album: "TNT", year: 1998, dur: "3:42", band: 1, url: "https://music.apple.com/jp/album/the-equator/1066552603?i=1066552674", seam: "ヴィブラフォンとベースラインを本家シカゴ音響派『TNT』の水平グルーヴへ着地させる。", tex: "1998年『TNT』の0回未聴曲。最小限の音数で重心を保ち続けるダビーな低音とマリンバの余白。" },
- { order: 6, act: "Act II", io: "OUT", temp: "中温", artist: "The Sea and Cake", name: "Two Dolphins", album: "Oui", year: 2000, dur: "3:45", band: 1, url: "https://music.apple.com/jp/album/two-dolphins/308421768?i=308421775&uo=4", seam: "John McEntire 周辺のシカゴ直系接続。乾いたリズムに柔らかな声とボサの風を差し込む。", tex: "ブラジル音楽への憧憬が滲むシカゴ・インディの名曲。肩の力が抜けたギターカッティング。" },
- { order: 7, act: "Act II", io: "IN", temp: "中温", artist: "Mice Parade", name: "The Boat Room", album: "Bem-Vinda Vontade", year: 2005, dur: "4:34", band: 1, url: "https://music.apple.com/jp/album/the-boat-room/257383475?i=257385158", seam: "軽やかなボサの感触を、ポルトガル語題を冠する Mice Parade の複層ドラムへ繋ぐ。", tex: "アダム・ピアースによる複層パーカッションと穏やかな声（0回未聴）。" },
- { order: 8, act: "Act II", io: "IN", temp: "王道", artist: "mouse on the keys", name: "plateau", album: "machinic phylum - EP", year: 2012, dur: "3:15", band: 1, url: "https://music.apple.com/jp/album/plateau/580777679?i=580777683", seam: "複層ドラムから一気にギアを締め、東京の変拍子ピアノ＆ドラムの建築的推進力へ。", tex: "☆AlbLoved・0回未聴。鋭いゴーストノートとミニマル鍵盤の反復が空間を研ぎ澄ます。" },
- { order: 9, act: "Act II", io: "OUT", temp: "高温", artist: "Isotope 217", name: "Kryptonite Smokes the Red Line", album: "The Unstable Molecule", year: 1997, dur: "3:26", band: 1, url: "https://music.apple.com/jp/album/kryptonite-smokes-the-red-line/1267213414?i=1267213419&uo=4", seam: "Tortoise 一派のシカゴ音響ジャズへ合流。ホーンが参入する決定的な蝶番。", tex: "ロブ・マズレクのコルネットとダブ処理ビート。ポストロックと電化マイルスの幸福な交差点。" },
- { order: 10, act: "Act II", io: "IN", temp: "高温", artist: "Gastr Del Sol", name: "The Sea Incertain", album: "Upgrade & Afterlife", year: 1996, dur: "6:12", band: 1, url: "https://music.apple.com/jp/album/the-sea-incertain/994739466?i=994739612", seam: "ホーンと電子の熱を、同じくシカゴのジム・オルーク×David Grubbs が静かに解体する。", tex: "1996年『Upgrade & Afterlife』の0回未聴曲。不穏さと美しさの境界に留まる室内楽。" },
- { order: 11, act: "Act II", io: "OUT", temp: "王道", artist: "Bark Psychosis", name: "Pendulum Man", album: "Replay", year: 1994, dur: "5:44", band: 1, url: "https://music.apple.com/jp/album/pendulum-man/1556258116?i=1556258127&uo=4", seam: "解体された余白を深いリバーブとミュートトランペットで包み、夜のジャズ空間へ扉を開く。", tex: "1994年『Hex』終曲（日本配信盤『Replay』収録）。低照度の空間設計が光る。" },
- { order: 12, act: "Act III", io: "IN", temp: "王道", artist: "ポール・デスモンド", name: "Olvidar", album: "Summertime", year: 1968, dur: "5:36", band: 3, url: "https://music.apple.com/jp/album/olvidar/1442878694?i=1442879088", seam: "ミュートホーンの残響が消える寸前に、乾いたアルトサックスと弦楽へ滑らかに転調。", tex: "☆AlbLoved・0回未聴。過剰なビブラートを排した透明な音色が雨夜の室内に品格をもたらす。" },
- { order: 13, act: "Act III", io: "OUT", temp: "中温", artist: "Yusef Lateef", name: "Love Theme from Spartacus", album: "Eastern Sounds", year: 1961, dur: "4:11", band: 2, url: "https://music.apple.com/jp/album/love-theme-from-spartacus-remastered-2023/1725397456?i=1725397777", seam: "抑制された管の叙情を、オーボエという異質なリード楽器が奏でる東洋的陰影へ受け渡す。", tex: "1961年『Eastern Sounds』の白眉。明るい響きからふと短調へ沈む静かな陰り。" },
- { order: 14, act: "Act III", io: "IN", temp: "王道", artist: "ウェイン・ショーター", name: "Night Dreamer", album: "Night Dreamer", year: 1964, dur: "7:15", band: 2, url: "https://music.apple.com/jp/album/night-dreamer/725818556?i=725819273", seam: "叙情的な余韻から3拍子ワルツとモーダルなテナーが夜の奥へ踏み出す。", tex: "☆AlbLoved・0回未聴。リー・モーガンとショーターの硬質な和声感覚が冴える。" },
- { order: 15, act: "Act III", io: "IN", temp: "中温", artist: "アンドリュー・ヒル", name: "Dedication (Alternate Take)", album: "Point of Departure", year: 1965, dur: "7:03", band: 2, url: "https://music.apple.com/jp/album/dedication-alternate-take/723474259?i=723474930", seam: "同じブルーノート期のアンドリュー・ヒルがより内省的で危うい和声へ傾ける。", tex: "☆AlbLoved・0回未聴。ドルフィーやジョー・ヘンダーソンらが絡み合う知的な緊張。" },
- { order: 16, act: "Act III", io: "IN", temp: "高温", artist: "アーサー・ブライス", name: "Illusions", album: "Illusions", year: 2017, dur: "4:12", band: 2, url: "https://music.apple.com/jp/album/illusions/1220940455?i=1220942788", seam: "傾いた和声から一気に温度を引き上げ、鋭角的なアルトが螺旋を描き出す。", tex: "0回未聴（原盤1980年）。チェロとチューバが織りなす異形の低音と切れ味。" },
- { order: 17, act: "Act III", io: "IN", temp: "高温", artist: "ファラオ・サンダース", name: "Love", album: "テンビ", year: 1971, dur: "5:12", band: 2, url: "https://music.apple.com/jp/album/love/1443825067?i=1443825558", seam: "鋭い螺旋を深淵なベースとスピリチュアルな倍音が大きな宇宙へ解き放つ本盤の頂点。", tex: "☆AlbLoved・0回未聴。セシル・マクビーのうねるベースと静かな祈り。" },
- { order: 18, act: "Act IV", io: "OUT", temp: "中温", artist: "Dorothy Ashby", name: "Soul Vibrations", album: "Afro-Harping", year: 1968, dur: "3:20", band: 2, url: "https://music.apple.com/jp/album/soul-vibrations/1443481982?i=1443481988&uo=4", seam: "スピリチュアルな高揚を、同時代のジャズ・ハープが澄んだアルペジオで一気に冷却する。", tex: "1968年作。金属と弦の粒立ちが Act I のヴィブラフォンと遠く呼応し帰路を示す。" },
- { order: 19, act: "Act IV", io: "IN", temp: "中温", artist: "ベン・モンダー", name: "Muvseevum", album: "Flux", year: 1997, dur: "6:43", band: 3, url: "https://music.apple.com/jp/album/muvseevum/1165076081?i=1165076092", seam: "ハープの弦の響きを、孤高のジャズギターの硬質な倍音が引き取る。", tex: "★曲Loved・0回未聴。重力から切り離された広いボイシングと余白の緊張。" },
- { order: 20, act: "Act IV", io: "IN", temp: "中温", artist: "ジミー・ジュフリー", name: "Cry, Want", album: "1961", year: 1956, dur: "5:12", band: 3, url: "https://music.apple.com/jp/album/cry-want/1442461452?i=1442461680", seam: "ドラムを完全に外し、クラリネット・ピアノ・ベースだけの極薄の室内楽へ沈む。", tex: "☆AlbLoved・0回未聴。ポール・ブレイ＆スティーヴ・スワロウとの最も静かなフリー室内楽。" },
- { order: 21, act: "Act IV", io: "OUT", temp: "王道", artist: "Talk Talk", name: "Ascension Day", album: "Laughing Stock", year: 1991, dur: "6:00", band: 1, url: "https://music.apple.com/jp/album/ascension-day/1442531159?i=1442531165&uo=4", seam: "室内楽的緊張を、ジャズとポストロックの境界が完全に融解した1991年の金字塔へ接続。", tex: "マーク・ホリスが削ぎ落とした無音と生楽器の衝動。Act II と Act III が一つに溶ける。" },
- { order: 22, act: "Act IV", io: "OUT", temp: "高温", artist: "Grouper", name: "Heavy Water/I'd Rather Be Sleeping", album: "Dragging a Dead Deer Up a Hill", year: 2008, dur: "2:53", band: 0, url: "https://music.apple.com/jp/album/heavy-water-id-rather-be-sleeping/434319411?i=434319461&uo=4", seam: "終曲。テープ残響の霧に包み込み、リピートすれば Tr.01 吉村弘の水脈へ還る円環構造。", tex: "輪郭のほどけたギターと声が、105分の旅を静かに閉じる。" }
- ];
+      {"order": 1, "act": "Act I", "genre": "Ambient", "subgenre": "Environmental Music", "orbit": 2, "artist": "吉村弘", "name": "Creek", "album": "GREEN", "year": 1986, "dur": "6:02", "band": 0, "url": "https://music.apple.com/jp/album/creek/1790519997?i=1790520001&uo=4", "seam": "105分の旅の起点であり、終曲の Grouper からリピート再生した際に音が静かに還り着く水門でもある。最初からビートやメロディを主張せず、湿度の低い透明なシンセサイザーの粒子だけを空間に置くことで、聴き手の耳の焦点を日常の騒音から微細な残響へとゆっくり合わせ直す役割を担っている。ここで整えられた余白と空気の密度が、続く現代シカゴの四人組 Fuubutsushi が紡ぐ柔らかな鍵盤と微細な打音へ、時代と海を隔てながらもひとつの呼吸のように滑らかにつながっていく。", "tex": "日本の環境音楽を象徴する吉村弘の1986年作『GREEN』収録曲。FMシンセサイザーを軸に、自然の風景をそのまま模倣するのではなく、光や水面の気配を抽象的な倍音の揺らぎとして室内に定着させている。過度な装飾や劇的な展開を排し、音が立ち上がって消えるまでの減衰そのものを丁寧に聴かせる設計が秀逸だ。雨上がりの曇天の下、窓を開けた部屋に流れ込む涼やかな空気を吸い込むように、音と音のあいだに広がる静けさへ身を委ねてほしい。"},
+      {"order": 2, "act": "Act I", "genre": "Ambient Jazz", "subgenre": "Chicago Instrumental", "orbit": 1, "artist": "Fuubutsushi", "name": "Blue Rose", "album": "Meridians", "year": 2024, "dur": "3:06", "band": 0, "url": "https://music.apple.com/jp/album/blue-rose/1753683559?i=1753683568&uo=4", "seam": "吉村弘が描いた1986年の日本の環境音楽の余白を、日本語の「風物詩」を名に掲げる現代シカゴのアンサンブルが直接受け止める連接である。前曲の電子的な水脈に、生楽器ならではの木と空気の体温がそっと差し込まれることで、静的な風景画にわずかな時間の流れが生まれる。まだ明確なグルーヴは急がず、鍵盤と微細なパーカッションの粒立ちだけで空間の輪郭を保ちつつ、次の Tycho が運んでくる淡いアナログビートへと歩幅を自然に引き継ぐ、極めて繊細な橋渡しとなっている。", "tex": "シカゴを拠点とする四人組 Fuubutsushi が2024年に発表した『Meridians』からの一曲。アンビエントの浮遊感と室内楽的なジャズの呼吸が溶け合い、エレピやギター、微細な打楽器が主張しすぎず互いに余白を譲り合うアンサンブルが心地よい。音の輪郭は柔らかく、それでいて配置には都市の建築的な均衡がある。季節の移ろいを急がず眺めるように、各楽器が発する小さな気配の重なりと、ふっと音が抜けた瞬間の澄んだ静けさを味わってほしい。"},
+      {"order": 3, "act": "Act I", "genre": "Electronica", "subgenre": "Downtempo Ambient", "orbit": 0, "artist": "Tycho", "name": "Cascade", "album": "Past Is Prologue", "year": 2004, "dur": "3:58", "band": 0, "url": "https://music.apple.com/jp/album/cascade/1707556902?i=1707557183&uo=4", "seam": "Fuubutsushi が室内にとどめていた穏やかな浮遊感へ、ここで初めて控えめなビートと温かなベースラインが加わり、盤全体に前へ進む推進力が立ち上がる。しかし急激にテンポを上げるのではなく、テープの滲みを帯びた柔らかい音色を選ぶことで、1曲目から保たれてきた曇天の湿度と温度を損なわない。この端正な電子ビートの歩幅が聴き手の身体に馴染んだところで、次曲 The Mercury Program の乾いた生ドラムとヴィブラフォンへ、電子から生音への自然な置換が起こる仕組みになっている。", "tex": "スコット・ハンセンによるプロジェクト Tycho の初期作『Past Is Prologue』（2004年）収録曲。アナログシンセの丸みを帯びた和音と、わずかに霞んだテープ質感、規則正しく刻まれるダウンテンポのビートが、過ぎ去った午後の記憶を淡く照らし出す。メロディは決して感傷に溺れず、一定の距離感を保ったまま澄んだ輪郭を描く。窓の外を流れる景色を電車の座席から眺めるような穏やかな移動感の中で、音の粒がゆっくりと視界を開いていく心地よさを感じてほしい。"},
+      {"order": 4, "act": "Act I", "genre": "Post-Rock", "subgenre": "Vibraphone Instrumental", "orbit": 1, "artist": "The Mercury Program", "name": "The Secret to Quiet", "album": "All the Suits Began to Fall Off", "year": 2001, "dur": "3:58", "band": 1, "url": "https://music.apple.com/jp/album/the-secret-to-quiet/1738676448?i=1738676454", "seam": "Tycho の規則正しい電子ビートが、この曲のイントロで乾いたスネアとヴィブラフォンの硬質な打音へ鮮やかに置き換わる。電子音から生楽器への転換でありながら、音の粒立ちと反復の美学が共通しているため、耳には断絶ではなく質感の深化として響く。また、本曲のヴィブラフォンが刻む透明な倍音は、続く本家シカゴ音響派 Tortoise のマリンバやダビーな低音へ直結するだけでなく、遠く Act IV の Dorothy Ashby のハープとも響き合い、盤全体を貫く「金属と弦の粒立ち」の主題をここで確立する。", "tex": "フロリダ発のインストゥルメンタル・ポストロックバンド The Mercury Program が2001年に残した名盤『All the Suits Began to Fall Off』の一曲。クリーンなギターのアルペジオ、余韻を抑制した乾いたドラム、そして主役のように空間へ滲み出すヴィブラフォンが、幾何学的でありながらどこか人懐こい抒情を織り上げる。轟音に頼らず、繊細な強弱と緻密な掛け合いだけで緊張と解放を描く構成が見事だ。雨粒が軒先を打つような清らかな打音の重なりに耳を澄ませてほしい。"},
+      {"order": 5, "act": "Act I", "genre": "Post-Rock", "subgenre": "Chicago Sound", "orbit": 0, "artist": "Tortoise", "name": "The Equator", "album": "TNT", "year": 1998, "dur": "3:42", "band": 1, "url": "https://music.apple.com/jp/album/the-equator/1066552603?i=1066552674", "seam": "The Mercury Program が提示したヴィブラフォンと乾いた生ドラムの骨格を、その源流ともいえるシカゴ音響派の金字塔 Tortoise へと着地させる要所である。前曲の軽やかなアルペジオから重心を一段低く落とし、ダブ的な空間処理と水平なグルーヴへ移行することで、Act I の静かな導入が確かな質量を獲得する。さらにこの一曲は、続く The Sea and Cake、Isotope 217、Gastr Del Sol へと枝分かれするシカゴ人脈の交差点でもあり、本盤全体の重心と磁場を決定づける中核として機能している。", "tex": "1998年作『TNT』に収められた、シカゴ音響派の美学を凝縮した名演。最小限の音数で重心を保ち続けるダビーなベースラインの上を、マリンバやヴィブラフォン、控えめなギターとシンセが静かに交差する。ジャズ、ダブ、クラウトロック、ミニマル音楽の語法を等距離に配置しながら、どのジャンルにも偏らない独自の無重力空間を作り出している点が際立つ。音の隙間にある深い奥行きと、水平に滑っていくグルーヴの静かな持続力に身を預けて聴いてほしい。"},
+      {"order": 6, "act": "Act II", "genre": "Indie Pop", "subgenre": "Chicago Post-Rock", "orbit": 1, "artist": "The Sea and Cake", "name": "Two Dolphins", "album": "Oui", "year": 2000, "dur": "3:45", "band": 1, "url": "https://music.apple.com/jp/album/two-dolphins/308421768?i=308421775&uo=4", "seam": "Tortoise の中心人物ジョン・マッケンタイアがドラムとプロデュースで深く関わる The Sea and Cake へ、同じシカゴのスタジオの空気ごと地続きに接続する。前曲のストイックな器楽アンサンブルに、サム・プレコップの柔らかな歌声とボサノヴァの風がひと筋差し込むことで、盤面に穏やかな陽だまりのような抜けが生まれる。ここでほぐされた軽やかなリズムとブラジル音楽への憧憬が、次曲 Mice Parade のポルトガル語題を冠した複層パーカッションへと、無理なく豊かな彩りを手渡していく。", "tex": "2000年作『Oui』に収録された、シカゴ・インディの洗練を体現する一曲。肩の力が抜けたクリーンギターのカッティング、乾いてタイトなドラム、そして囁くように穏やかなボーカルが溶け合い、都会的で涼やかな陰影を宿す。ブラジル音楽やソフトロックの記憶を現代的なポストロックの音響処理で濾過したような手触りが独特で、甘さに傾きすぎない節度が美しい。曇天の午後にふと雲が薄れ、室内に淡い光が差し込むような軽やかな解放感を楽しんでほしい。"},
+      {"order": 7, "act": "Act II", "genre": "Folktronica", "subgenre": "Polyrhythmic Indie", "orbit": 1, "artist": "Mice Parade", "name": "The Boat Room", "album": "Bem-Vinda Vontade", "year": 2005, "dur": "4:34", "band": 1, "url": "https://music.apple.com/jp/album/the-boat-room/257383475?i=257385158", "seam": "The Sea and Cake がもたらした柔らかなボサノヴァの感触と軽やかなギターの呼吸を、ポルトガル語のアルバム題『Bem-Vinda Vontade』を掲げる Mice Parade がそのまま引き継ぐ。アダム・ピアースによる繊細なリズムの積層は、前曲の穏やかな風通しを保ちながらも、ビートの解像度と立体感を一段階緻密に引き上げていく。有機的なパーカッションが幾重にも重なって生まれる心地よいポリリズムのうねりが、続く東京の mouse on the keys の鋭利な変拍子ピアノ＆ドラムへとギアを切り替える助走となる。", "tex": "マルチ奏者アダム・ピアースのソロ・プロジェクト Mice Parade による2005年作『Bem-Vinda Vontade』収録曲。アコースティックギターの爪弾きや穏やかな歌声の背後に、緻密に編み込まれた複層パーカッションとヴィブラフォン的な響きが繊細に配置されている。複雑でありながら決して聴き手を急かさず、手仕事の木工細工のように温かなリズムの陰影が立ち上がるのが魅力だ。幾つもの拍がズレながら溶け合う不思議な浮遊感に耳を預け、リズムが風景へと変わる瞬間を味わってほしい。"},
+      {"order": 8, "act": "Act II", "genre": "Math Rock", "subgenre": "Post-Jazz Piano Trio", "orbit": 0, "artist": "mouse on the keys", "name": "plateau", "album": "machinic phylum - EP", "year": 2012, "dur": "3:15", "band": 1, "url": "https://music.apple.com/jp/album/plateau/580777679?i=580777683", "seam": "Mice Parade の有機的な複層パーカッションから一気に音の輪郭を研ぎ澄ませ、東京の変拍子トリオ mouse on the keys の建築的な推進力へと接続する。シカゴ音響派が培ったポストロックの空間設計と、ハードコア以降の鋭利なドラム表現、そして現代ジャズのハーモニーが一点で交差する瞬間だ。ここで極限まで引き締められたタイトなビートと硬質な鍵盤の反復が、続く Isotope 217 におけるシカゴ音響ジャズのホーン参入を鮮烈に迎え入れるための、最高の緊張の足場を作り上げている。", "tex": "ドラムと2台のピアノ／キーボードという特異な編成で知られる mouse on the keys の2012年作『machinic phylum - EP』収録曲。鋭いゴーストノートを織り交ぜた高速かつ緻密なドラミングの上で、ミニマルなピアノのフレーズが幾何学的な対位法のように積み重なっていく。無機質な構造美を思わせながら、生演奏ならではのわずかな揺らぎと躍動が熱を帯びて迫る。都市の夜景を俯瞰するように、研ぎ澄まされたリズムと和音の反復が描く凛とした立体感に没入してほしい。"},
+      {"order": 9, "act": "Act II", "genre": "Post-Rock Jazz", "subgenre": "Chicago Dub Fusion", "orbit": 2, "artist": "Isotope 217", "name": "Kryptonite Smokes the Red Line", "album": "The Unstable Molecule", "year": 1997, "dur": "3:26", "band": 1, "url": "https://music.apple.com/jp/album/kryptonite-smokes-the-red-line/1267213414?i=1267213419&uo=4", "seam": "mouse on the keys の引き締まったリズムと和声の緊張を受け止めつつ、再び Tortoise 周辺のメンバーが結集したシカゴ音響ジャズ Isotope 217 へと合流する本盤の決定的な蝶番である。ここで初めてロブ・マズレクのコルネットという管楽器が本格的に参入し、それまでポストロックと電子音の世界に留まっていた風景が、一気にジャズの領域へ開かれ始める。ポストロックのダブ音響と電化ジャズの粒子が溶け合うこの交差点を経て、次曲 Gastr Del Sol の静かな解体へと移行する。", "tex": "ジェフ・パーカー、ジョン・ハーンドンら Tortoise メンバーとコルネット奏者ロブ・マズレクによる Isotope 217 の1997年デビュー作『The Unstable Molecule』収録曲。ダブ処理を施した乾いたビートと浮遊感のある電子ノイズの中を、くぐもったコルネットとギターが自在に縫うように漂う。1970年代初頭のエレクトリック・マイルスの記憶を、90年代シカゴの冷静なスタジオ音響で再構築したような質感が見事だ。管楽器の息遣いがダブの残響に溶けていく、夜の気配の立ち上がりを聴き取ってほしい。"},
+      {"order": 10, "act": "Act II", "genre": "Experimental", "subgenre": "Chamber Post-Rock", "orbit": 2, "artist": "Gastr Del Sol", "name": "The Sea Incertain", "album": "Upgrade & Afterlife", "year": 1996, "dur": "6:12", "band": 1, "url": "https://music.apple.com/jp/album/the-sea-incertain/994739466?i=994739612", "seam": "Isotope 217 が立ち上げたホーンとダブビートの熱を、同じシカゴ圏の奇才ジム・オルークとデイヴィッド・グラブスによる Gastr Del Sol が静かに解きほぐしていく。規則正しいビートの骨格を意図的に外し、ギターとピアノの断片、室内楽的な間合いへと音を還元することで、Act II の躍動はいったん深い霧の中へ沈み込む。この解体と余白の設計があるからこそ、続く英国ポストロックの金字塔 Bark Psychosis の深いリバーブと静寂へ、聴き手の意識が何の抵抗もなく滑り込んでいける。", "tex": "1996年作『Upgrade & Afterlife』に収められた、シカゴ実験音楽の知性と抒情が結晶した一曲。アコースティックギターの硬質な響き、不意に差し込まれるピアノの和音、そして室内楽的な弦や管の断片が、予定調和を拒む繊細なバランスで配置されている。不穏さと澄んだ美しさが紙一重の境界に留まり続け、聴くたびに異なる音の陰影が浮かび上がる奥深さがある。意味を急いで掴もうとせず、空間にぽつりと置かれた一音一音の余韻と沈黙の重みを丁寧に感じ取ってほしい。"},
+      {"order": 11, "act": "Act II", "genre": "Post-Rock", "subgenre": "Ambient Dub", "orbit": 0, "artist": "Bark Psychosis", "name": "Pendulum Man", "album": "Replay", "year": 1994, "dur": "5:44", "band": 1, "url": "https://music.apple.com/jp/album/pendulum-man/1556258116?i=1556258127&uo=4", "seam": "Gastr Del Sol が解体して見せた静かな余白を、英国ポストロックの原点 Bark Psychosis が深いリバーブとヴィブラフォン、そしてミュートトランペットの霧で包み込む。ここで注目したいのは、ポストロックの文脈にありながら、すでに音の温度と編成が深夜のジャズ空間と完全に重なり合っている点だ。本曲の終盤に漂うミュートホーンと弦の残響が消えゆく寸前に、次曲ポール・デスモンドの乾いたアルトサックスへ転調することで、ロックからジャズへのジャンル越境が嘘のように滑らかに完結する。", "tex": "「ポストロック」という言葉の誕生に立ち会った1994年の傑作『Hex』の終曲（日本配信盤『Replay』収録）。極限まで照度を落とした空間に、ダブ的なベースと深い残響を纏った打音、そして夜霧を裂くようなミュートトランペットが静かに浮かび上がる。曲全体が緩やかな振り子のように揺れながら、ロックの語法とアンビエント、ジャズの境界を完全に溶かしている。部屋の明かりを一段落とした深夜、音の奥行きと静かな振動に身を浸しながら、次章ジャズへの扉が開く瞬間を待ってほしい。"},
+      {"order": 12, "act": "Act III", "genre": "Cool Jazz", "subgenre": "Orchestral Alto", "orbit": 0, "artist": "ポール・デスモンド", "name": "Olvidar", "album": "Summertime", "year": 1968, "dur": "5:36", "band": 3, "url": "https://music.apple.com/jp/album/olvidar/1442878694?i=1442879088", "seam": "Bark Psychosis のミュートトランペットと深い残響が描き出した夜の陰影を、ポール・デスモンドの透明なアルトサックスと弦楽がそのまま引き取る Act III の開幕である。1994年の英国ポストロックから1968年のクール・ジャズへ、26年の時とジャンルを跨ぎながら少しの違和感も生じないのは、双方に共通する「過剰な熱を排した低照度の美意識」が響き合っているからだ。ここで整えられた抑制された管の抒情が、次曲ユゼフ・ラティーフの異質なオーボエの響きへ、静かな気品をもってバトンを渡していく。", "tex": "アルトサックス奏者ポール・デスモンドが、ドン・セベスキーの繊細な弦楽アレンジと共に1968年に録音した名盤『Summertime』からの一曲。過剰なビブラートや誇張を一切排し、乾いたマティーニにも喩えられる透明で端正なアルトの音色が、深い弦の陰影の上を滑らかに漂う。甘美でありながら決して感傷に崩れない知的な抑制が、雨夜の室内に静かな品格をもたらす。息の成分まで透けて見えるようなアルトの細い輪郭と、弦楽が作る柔らかな陰の広がりに耳を傾けてほしい。"},
+      {"order": 13, "act": "Act III", "genre": "Modal Jazz", "subgenre": "Oboe Ballad", "orbit": 1, "artist": "Yusef Lateef", "name": "Love Theme from Spartacus", "album": "Eastern Sounds", "year": 1961, "dur": "4:11", "band": 2, "url": "https://music.apple.com/jp/album/love-theme-from-spartacus-remastered-2023/1725397456?i=1725397777", "seam": "ポール・デスモンドが保っていた涼やかで端正な管の抒情を、ここではユゼフ・ラティーフが吹くオーボエというジャズでは異質なリード楽器へと受け渡す。サックスの滑らかな響きから、ダブルリード特有のわずかに翳りを帯びた鼻音的な音色へ移ることで、西洋的な室内楽の風景に東洋的な旋法と陰影がふっと滲み出す。この静かな異国情緒とモーダルな和声の余韻が、続くウェイン・ショーターの3拍子ワルツ『Night Dreamer』へと、夜の奥行きを一段深く導いていく。", "tex": "1961年録音の名盤『Eastern Sounds』の白眉として愛され続ける、アレックス・ノース作曲の映画音楽の名演。ユゼフ・ラティーフのオーボエが奏でる旋律は、澄んだ明るい響きを見せたかと思うとふと短調の翳りへ沈み込み、聴き手の胸を静かに締めつける。バリー・ハリスの抑制されたピアノとベース、ドラムが寄り添い、祈りにも似た深い陰影を湛えたバラードに仕上がっている。リードの微かな震えと、旋律が影へ傾く瞬間の繊細な温度変化をじっくり味わってほしい。"},
+      {"order": 14, "act": "Act III", "genre": "Modal Jazz", "subgenre": "Post-Bop", "orbit": 0, "artist": "ウェイン・ショーター", "name": "Night Dreamer", "album": "Night Dreamer", "year": 1964, "dur": "7:15", "band": 2, "url": "https://music.apple.com/jp/album/night-dreamer/725818556?i=725819273", "seam": "ユゼフ・ラティーフのオーボエが残したモーダルな陰影と静かな余韻を受け、ウェイン・ショーターのテナーサックスが3拍子のワルツで夜の深層へ踏み出す。前曲のバラード的な佇まいから、硬質な和声と推進力のあるリズムへと緩やかにギアを上げつつも、音色の翳りと知的な緊張感は一本の糸で結ばれている。また本曲のモーダルな色彩は、続く同じブルーノート期のアンドリュー・ヒルへ直結するだけでなく、遠く Act II の Isotope 217 とも響き合う、1960年代ジャズの揺るぎない羅針盤である。", "tex": "1964年にブルーノートから発表されたウェイン・ショーターの代表作『Night Dreamer』の表題曲。リー・モーガンの鋭利なトランペット、マッコイ・タイナーの重厚なコード、エルヴィン・ジョーンズのうねる3拍子が絡み合い、夢と覚醒のあわいのような陰影を描く。ショーター自身のテナーは感情を爆発させるのではなく、硬質で研ぎ澄まされたフレーズで空間に幾何学的な軌跡を刻んでいく。ワルツの揺れに身を委ねながら、夜気が濃くなっていくような深い和声の響きを感じ取ってほしい。"},
+      {"order": 15, "act": "Act III", "genre": "Avant-Garde Jazz", "subgenre": "Post-Bop", "orbit": 1, "artist": "アンドリュー・ヒル", "name": "Dedication (Alternate Take)", "album": "Point of Departure", "year": 1965, "dur": "7:03", "band": 2, "url": "https://music.apple.com/jp/album/dedication-alternate-take/723474259?i=723474930", "seam": "ウェイン・ショーターが描いた端正なモードの夜から、同じく1964〜65年ブルーノート期の鬼才アンドリュー・ヒルへと、時代とレーベルの気配を保ったまま一歩奥へ踏み込む。前曲の明晰な3拍子から、調性の中心がわずかに揺らぐ内省的で危うい和声へと傾くことで、盤の空気はじわじわと密度と緊張を高めていく。この計算された不均衡と、複数の管楽器が交錯する知的な熱量が、続くアーサー・ブライスの鋭角的なアルトと異形のアンサンブルへ向けた決定的な助走となっている。", "tex": "アンドリュー・ヒルの最高傑作『Point of Departure』セッションから、別テイクならではの生々しい緊迫感を宿した『Dedication』。エリック・ドルフィー、ジョー・ヘンダーソン、ケニー・ドーハムという異才たちが、ヒルの独創的で傾いた和声構造の上で対話するように音を重ねる。悲しみとも思索ともつかない深い陰影がピアノの打鍵から滲み出し、管楽器の重なりが空間を静かに張り詰めさせる。予定調和からわずかに逸脱し続ける和声の美しさと、緊張の中に宿る凛とした気品を味わってほしい。"},
+      {"order": 16, "act": "Act III", "genre": "Avant-Garde Jazz", "subgenre": "Loft Jazz", "orbit": 2, "artist": "アーサー・ブライス", "name": "Illusions", "album": "Illusions", "year": 2017, "dur": "4:12", "band": 2, "url": "https://music.apple.com/jp/album/illusions/1220940455?i=1220942788", "seam": "アンドリュー・ヒルが静かに傾けた和声の緊張を、1970〜80年代ニューヨークのロフトジャズを代表するアーサー・ブライスが一気に研ぎ澄まされた螺旋へと引き上げる。前曲のブルーノート期ポスト・バップが孕んでいた前衛の萌芽が、ここではチェロとチューバという異形の低音編成と鋭角的なアルトサックスによって鮮やかに開花する。空間を切り裂くような切れ味と推進力で盤の熱を一段階押し上げ、続くファラオ・サンダースの深淵なスピリチュアル・ジャズの頂点へと真っ直ぐに駆け上がっていく。", "tex": "アルトサックス奏者アーサー・ブライスが1980年に発表した傑作『Illusions』の表題曲。通常のベースではなくボブ・スチュワートのチューバとアブドゥル・ワドゥードのチェロを据えた特異な編成が、うねるような重厚さと独特の乾いた輪郭を同時に生み出す。その上をブライスの艶やかで鋭利なアルトが縦横に駆け巡り、知的な構築美と野性的な躍動がせめぎ合う。低音が織りなす異形のグルーヴと、空を切り裂くように立ち上がるアルトの凛とした切れ味に身を委ねてほしい。"},
+      {"order": 17, "act": "Act III", "genre": "Spiritual Jazz", "subgenre": "Modal Free Jazz", "orbit": 2, "artist": "ファラオ・サンダース", "name": "Love", "album": "テンビ", "year": 1971, "dur": "5:12", "band": 2, "url": "https://music.apple.com/jp/album/love/1443825067?i=1443825558", "seam": "アーサー・ブライスの鋭角的な螺旋が極限まで高めた熱量を、ファラオ・サンダースの深淵な倍音と祈りのような空間へ解き放つ、本盤105分の精神的な頂点である。前曲までの緻密な構築や鋭い緊張が、ここではセシル・マクビーのうねるベースと静かなパーカッションの海へと溶け合い、視界が一気に宇宙的な広がりへ開かれる。この深い高揚と余韻を十分に響かせた直後に、同時代のジャズ・ハープ奏者 Dorothy Ashby の澄んだアルペジオを置くことで、Act IV の美しい冷却が始まる。", "tex": "1971年作『テンビ（Thembi）』に収録された、スピリチュアル・ジャズの静謐な側面を体現する名曲。激しいブロウではなく、セシル・マクビーによる低くうねるベースラインと微細な打音の揺らぎが、深い森の奥や夜空の広がりを思わせる瞑想的な空間を形づくる。ファラオ・サンダースの表現は叫びよりも祈りに近く、音の倍音そのものが空間を温かく満たしていく感覚が印象的だ。これまでの旅で積み上がった緊張をすべて手放し、深く長い呼吸とともに音の大きなうねりへ溶け込んでほしい。"},
+      {"order": 18, "act": "Act IV", "genre": "Soul Jazz", "subgenre": "Jazz Harp", "orbit": 1, "artist": "Dorothy Ashby", "name": "Soul Vibrations", "album": "Afro-Harping", "year": 1968, "dur": "3:20", "band": 2, "url": "https://music.apple.com/jp/album/soul-vibrations/1443481982?i=1443481988&uo=4", "seam": "ファラオ・サンダースが到達したスピリチュアルな高揚の直後に、同時代のジャズ・ハープ奏者 Dorothy Ashby の澄んだアルペジオを差し込むことで、盤の温度を一気に冷却する Act IV の幕開けである。管楽器の太い息遣いから撥弦楽器の細やかな粒立ちへ切り替わる瞬間、夜の空気がすっと澄み渡るような爽快さが生まれる。さらにこのハープの金属的で透明な響きは、Act I の The Mercury Program のヴィブラフォンと遠く呼応し、聴き手の耳に無意識のうちに帰路の合図を灯している。", "tex": "ジャズ・ハープの開拓者ドロシー・アシュビーによる1968年の名盤『Afro-Harping』からの一曲。リチャード・エヴァンスによる洗練されたグルーヴとストリングスを背に、アシュビーのハープが軽やかでありながら芯のあるアルペジオを紡ぎ出す。ソウルフルな躍動感と涼やかな透明感が絶妙に均衡し、スピリチュアルな気配を残しながらも都会的な軽快さを失わない点が魅力だ。指先から弾き出される光の粒のような弦の響きが、高揚した心の熱を優しく冷ましていく心地よさを味わってほしい。"},
+      {"order": 19, "act": "Act IV", "genre": "Contemporary Jazz", "subgenre": "Chamber Guitar", "orbit": 1, "artist": "ベン・モンダー", "name": "Muvseevum", "album": "Flux", "year": 1997, "dur": "6:43", "band": 3, "url": "https://music.apple.com/jp/album/muvseevum/1165076081?i=1165076092", "seam": "Dorothy Ashby のハープが空間へ放った透明な弦の響きを、コンテンポラリー・ジャズの孤高のギタリスト、ベン・モンダーの硬質な倍音が静かに引き取る。1968年の温かなソウル・ジャズのグルーヴから1997年の無重力的な現代ジャズへ、撥弦楽器という共通の質感を媒介にすることで、リズムの重力がふっと抜けていく。ここで空間の密度をぐっと削ぎ落とし、広いボイシングと余白の緊張だけを残すことで、続くジミー・ジュフリーのドラムレス室内楽へと自然に沈み込んでいく道筋が開かれる。", "tex": "ギタリスト、ベン・モンダーの1997年作『Flux』収録曲。ジム・ブラックの繊細なドラムとドリュー・グレスのベースと共に、従来のジャズギターの定型から離れた広い音程のボイシングと、冷たく澄んだ倍音の響きを探求している。一音一音の輪郭が硝子細工のように繊細で、和音が空間へゆっくり滲み出していく過程そのものが美しい。重力からふわりと切り離されたような浮遊感の中で、ギターの弦が震え、静けさへ溶けていく微かな陰影に耳を澄ませてほしい。"},
+      {"order": 20, "act": "Act IV", "genre": "Chamber Jazz", "subgenre": "Free Improvisation", "orbit": 1, "artist": "ジミー・ジュフリー", "name": "Cry, Want", "album": "1961", "year": 1956, "dur": "5:12", "band": 3, "url": "https://music.apple.com/jp/album/cry-want/1442461452?i=1442461680", "seam": "ベン・モンダーが創り出した浮遊する和音と余白の緊張から、ついにドラムという要素を完全に外し、クラリネット・ピアノ・ベースだけの極薄の室内楽へと沈み込む。打楽器が消えたことで、聴き手の意識は拍の枠組みから解き放たれ、三つの生楽器が互いに息を窺う微細な間合いそのものへ向かう。この極限まで削ぎ落とされた無音の緊張感こそが、次曲 Talk Talk『Ascension Day』における、ジャズとポストロックが完全に融解する金字塔への最も純度の高い入口となる。", "tex": "ジミー・ジュフリー、ポール・ブレイ、スティーヴ・スワロウという伝説のドラムレス・トリオが残した名盤『1961』からの一曲。フリー・インプロヴィゼーションの自由さと現代室内楽の研ぎ澄まされた静けさが結びつき、クラリネットの柔らかな息遣い、ピアノの点描、ベースの深い響きが対話する。激しさではなく極限の静謐さによって前衛を体現した、ジャズ史でも稀有な美学が宿っている。音が鳴っていない空白の時間までが音楽の一部として息づく、凛とした夜の静けさを感じてほしい。"},
+      {"order": 21, "act": "Act IV", "genre": "Post-Rock", "subgenre": "Art Rock", "orbit": 0, "artist": "Talk Talk", "name": "Ascension Day", "album": "Laughing Stock", "year": 1991, "dur": "6:00", "band": 1, "url": "https://music.apple.com/jp/album/ascension-day/1442531159?i=1442531165&uo=4", "seam": "ジミー・ジュフリーのドラムレス室内楽が研ぎ澄ませた無音と緊張を、ジャズとポストロックの境界が完全に融解した1991年の金字塔 Talk Talk『Ascension Day』へ接続する。Act II で辿ったシカゴ音響派や Bark Psychosis の源流であり、同時に Act III の即興ジャズの精神とも深く共鳴するこの曲が終盤に現れることで、それまで別々の星に見えていたロックとジャズの軌道がひとつに結ばれる。終盤の生楽器の衝動がふっと途切れた先に、終曲 Grouper の深い霧が静かに降りてくる。", "tex": "マーク・ホリス率いる Talk Talk が1991年に到達した到達点『Laughing Stock』収録曲。ポップソングの構造を徹底的に解体し、生楽器の微かな擦過音、不意に立ち上がるオルガンやギターの轟き、そして張り詰めた沈黙をひとつの有機的な呼吸として編み上げている。抑制の極致から一瞬だけ解き放たれる音のうねりには、祈りにも似た切実な美しさが宿る。静けさと衝動が交互に訪れる広大な空間の中で、Act II と Act III の記憶がひとつに溶け合う余韻を味わってほしい。"},
+      {"order": 22, "act": "Act IV", "genre": "Ambient Folk", "subgenre": "Dream Pop", "orbit": 2, "artist": "Grouper", "name": "Heavy Water/I'd Rather Be Sleeping", "album": "Dragging a Dead Deer Up a Hill", "year": 2008, "dur": "2:53", "band": 0, "url": "https://music.apple.com/jp/album/heavy-water-id-rather-be-sleeping/434319411?i=434319461&uo=4", "seam": "Talk Talk の張り詰めた残響が途切れた無音の中へ、Grouper のテープ飽和を帯びた柔らかな霧が静かに流れ込み、105分の長い旅を穏やかに閉じる終曲である。輪郭のほどけたギターと声は、もはや特定のジャンルや時代を主張せず、ただ空間の温度を1曲目の吉村弘『Creek』と同じ澄んだ静けさへと戻していく。このままプレイリストをリピートすれば、霧の余韻がそのまま再び透明な水脈へと溶け込み、始まりと終わりがひとつの円環として静かに閉じられる設計になっている。", "tex": "リズ・ハリスによるソロ・プロジェクト Grouper の2008年作『Dragging a Dead Deer Up a Hill』収録曲。深いリバーブと柔らかなテープノイズのヴェールに包まれたアコースティックギターと、霧の向こうから届くような繊細な歌声が、夢と目覚めの境界に漂う。音のひとつひとつが角を落とし、古い記憶の断片のように穏やかに滲んでいく質感は、聴き手の心を深く鎮めてくれる。105分の音の旅を終えたあと、耳の奥に残る静かな余韻を抱えたまま、そのまま深い夜の休息へと身を委ねてほしい。"}
+    ];
 
  const BANDS = [
  { id: 0, code: "C-01", name: "環境・霧・余白の磁場", desc: "空間の温度と減衰そのものを聴かせる環境音楽の系譜" },
@@ -687,11 +687,11 @@
     /* Full-Fit 360° Mobile Orbital Ring (fits 100% inside 390px screen — zero horizontal clipping!) */
     function renderRingMobile() {
       const W = 420, H = 432, cx = 210, cy = 218, n = TRACKS.length, step = 360 / n;
-      const rMap = { "王道": 82, "中温": 112, "高温": 142 };
+      const rMap = [82, 112, 142];
       const rNum = 166;
       const polar = (deg, r) => [cx + r * Math.cos((deg - 90) * Math.PI / 180), cy + r * Math.sin((deg - 90) * Math.PI / 180)];
       const pts = TRACKS.map((tr, i) => {
-        const angle = (9 + i * step) % 360, r = rMap[tr.temp] || 112, [x, y] = polar(angle, r);
+        const angle = (9 + i * step) % 360, r = rMap[tr.orbit] ?? 112, [x, y] = polar(angle, r);
         const [nx, ny] = polar(angle, rNum);
         return { ...tr, angle, r, x, y, nx, ny };
       });
@@ -737,16 +737,17 @@
         const active = selectedOrder === p.order;
         const match = isMatch(p);
         const bandHi = highlightBand !== null && p.band === highlightBand;
-        const col = (active || bandHi || p.io === "OUT") ? ACCENT : INK;
-        const dot = p.io === "IN"
-          ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 7.2 : (bandHi ? 6.4 : 5.0)}" fill="${BG}" stroke="${col}" stroke-width="${active || bandHi ? 1.8 : 1}"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 4.2 : 3.1}" fill="${col}"/>`
-          : `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 8.2 : (bandHi ? 7.4 : 6.0)}" fill="${BG}" stroke="${ACCENT}" stroke-width="${active || bandHi ? 2.0 : 1.2}"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 3.8 : 2.8}" fill="${ACCENT}"/>`;
+        const hiNode = active || bandHi;
+        const col = hiNode ? ACCENT : INK;
+        const dot = hiNode
+          ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 8.0 : 7.0}" fill="${BG}" stroke="${ACCENT}" stroke-width="1.8"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 4.0 : 3.2}" fill="${ACCENT}"/>`
+          : `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5.2" fill="${BG}" stroke="${INK}" stroke-width="1.1"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.9" fill="${INK}"/>`;
         const halo = active ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="12.5" fill="none" stroke="${ACCENT}" stroke-width="1" stroke-dasharray="2 2"/>` : "";
         return `<g class="hit" data-order="${p.order}" opacity="${match ? 1 : 0.18}">
           <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="19" fill="transparent"/>
           <circle cx="${p.nx.toFixed(1)}" cy="${p.ny.toFixed(1)}" r="15" fill="transparent"/>
           ${halo}${dot}
-          <text x="${p.nx.toFixed(1)}" y="${(p.ny + 4.2).toFixed(1)}" text-anchor="middle" font-size="${active || bandHi ? 12.8 : 11.2}" font-weight="${active || bandHi ? 700 : 500}" fill="${active || bandHi ? ACCENT : (p.io === 'OUT' ? ACCENT : INK)}" font-family="'IBM Plex Mono','Menlo',monospace">${String(p.order).padStart(2,'0')}</text>
+          <text x="${p.nx.toFixed(1)}" y="${(p.ny + 4.2).toFixed(1)}" text-anchor="middle" font-size="${hiNode ? 12.8 : 11.2}" font-weight="${hiNode ? 700 : 500}" fill="${col}" font-family="'IBM Plex Mono','Menlo',monospace">${String(p.order).padStart(2,'0')}</text>
         </g>`;
       }).join("");
 
@@ -774,10 +775,10 @@
     /* Wide Editorial Desktop Orbital Ring (780x780 with side leader lines & full artist/title labels) */
     function renderRingDesktop() {
       const W = 780, H = 780, cx = 390, cy = 392, n = TRACKS.length, step = 360 / n;
-      const rMap = { "王道": 106, "中温": 140, "高温": 174 }, rHalo = 186, rLabel = 204;
+      const rMap = [106, 140, 174], rHalo = 186, rLabel = 204;
       const polar = (deg, r) => [cx + r * Math.cos((deg - 90) * Math.PI / 180), cy + r * Math.sin((deg - 90) * Math.PI / 180)];
       const pts = TRACKS.map((tr, i) => {
-        const angle = (9 + i * step) % 360, r = rMap[tr.temp] || 140, [x, y] = polar(angle, r);
+        const angle = (9 + i * step) % 360, r = rMap[tr.orbit] ?? 140, [x, y] = polar(angle, r);
         return { ...tr, angle, r, x, y };
       });
       const seg = i => {
@@ -832,7 +833,7 @@
         const dim = !isMatch(p);
         const active = selectedOrder === p.order;
         const bandHi = highlightBand !== null && p.band === highlightBand;
-        const col = (active || bandHi || p.io === "OUT") ? ACCENT : INK;
+        const col = (active || bandHi) ? ACCENT : INK;
         const rx = it.right ? tx - 4 : tx - 172;
         return `<g class="hit" data-order="${p.order}" opacity="${dim ? 0.2 : 1}">
           <rect x="${rx.toFixed(1)}" y="${(it.ly - 17).toFixed(1)}" width="176" height="36" fill="transparent"/>
@@ -845,9 +846,10 @@
         const active = selectedOrder === p.order;
         const dim = !isMatch(p);
         const bandHi = highlightBand !== null && p.band === highlightBand;
-        const dot = p.io === "IN"
-          ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 7.2 : (bandHi ? 6.4 : 5.4)}" fill="${BG}" stroke="${active || bandHi ? ACCENT : INK}" stroke-width="${active || bandHi ? 1.6 : 1}"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 4.4 : 3.3}" fill="${active || bandHi ? ACCENT : INK}"/>`
-          : `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 8.4 : (bandHi ? 7.4 : 6.6)}" fill="${BG}" stroke="${ACCENT}" stroke-width="${active || bandHi ? 1.8 : 1.2}"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 4 : 3}" fill="${ACCENT}"/>`;
+        const hiNode = active || bandHi;
+        const dot = hiNode
+          ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 8.2 : 7.0}" fill="${BG}" stroke="${ACCENT}" stroke-width="1.8"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 4.0 : 3.2}" fill="${ACCENT}"/>`
+          : `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5.4" fill="${BG}" stroke="${INK}" stroke-width="1.1"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.1" fill="${INK}"/>`;
         return `<g class="hit" data-order="${p.order}" opacity="${dim ? 0.2 : 1}"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="20" fill="transparent"/>${dot}</g>`;
       }).join("");
 
@@ -928,10 +930,11 @@
         const active = selectedOrder === p.order;
         const dim = !isMatch(p);
         const bandHi = highlightBand !== null && p.band === highlightBand;
-        const col = (active || bandHi || p.io === "OUT") ? ACCENT : INK;
-        const dot = p.io === "IN"
-          ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 7.2 : 5.4}" fill="${BG}" stroke="${col}" stroke-width="${active || bandHi ? 1.6 : 1}"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 4.4 : 3.3}" fill="${col}"/>`
-          : `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 8.2 : 6.6}" fill="${BG}" stroke="${ACCENT}" stroke-width="${active || bandHi ? 1.8 : 1.2}"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 4 : 3}" fill="${ACCENT}"/>`;
+        const hiNode = active || bandHi;
+        const col = hiNode ? ACCENT : INK;
+        const dot = hiNode
+          ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 8.0 : 6.8}" fill="${BG}" stroke="${ACCENT}" stroke-width="1.8"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 4.0 : 3.2}" fill="${ACCENT}"/>`
+          : `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5.4" fill="${BG}" stroke="${INK}" stroke-width="1.1"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.1" fill="${INK}"/>`;
         return `<g class="hit" data-order="${p.order}" opacity="${dim ? 0.2 : 1}">
           <rect x="${(p.x - 54).toFixed(1)}" y="${(p.y - 16).toFixed(1)}" width="108" height="56" fill="transparent"/>
           ${dot}
@@ -1000,7 +1003,7 @@
         bar.innerHTML = `
           <div class="hairline px-3 py-2 flex items-center justify-between gap-3" style="background:var(--surface);">
             <div class="min-w-0">
-              <div class="font-mono-meta text-xs" style="color:var(--accent);">NO.${String(tr.order).padStart(2,'0')} · ${tr.act.toUpperCase()} · ${tr.io}</div>
+              <div class="font-mono-meta text-xs" style="color:var(--accent);">NO.${String(tr.order).padStart(2,'0')} · ${tr.act.toUpperCase()} · ${escapeHtml(tr.genre)}</div>
               <div class="font-latin text-sm truncate" style="color:var(--ink);">${escapeHtml(tr.name)} — ${escapeHtml(tr.artist)}</div>
             </div>
             <button type="button" onclick="scrollToElement(document.getElementById('inspectorSection'))" class="ctrl-link font-mono-meta text-xs flex-shrink-0" style="color:var(--accent); border-bottom-color:var(--accent);">解説を読む ↑</button>
@@ -1050,8 +1053,8 @@
 
       box.innerHTML = `
         <div class="pb-3 hairline-b flex flex-wrap items-baseline justify-between gap-2">
-          <span class="font-mono-meta" style="color:var(--muted);">NO.${String(tr.order).padStart(2,'0')} · ${tr.act.toUpperCase()} · ${tr.temp}</span>
-          <span class="font-mono-meta" style="color:${tr.io === 'OUT' ? 'var(--accent)' : 'var(--muted)'};">${tr.io === 'OUT' ? 'OUT / DISCOVERY' : 'IN / LIBRARY'}</span>
+          <span class="font-mono-meta" style="color:var(--muted);">NO.${String(tr.order).padStart(2,'0')} · ${tr.act.toUpperCase()}</span>
+          <span class="font-mono-meta text-xs" style="color:var(--accent);">${escapeHtml(tr.genre)} / ${escapeHtml(tr.subgenre)}</span>
         </div>
 
         <!-- Square Cover Art + Track Identity -->
@@ -1065,10 +1068,16 @@
           </div>
         </div>
 
-        <!-- Liner Note Text -->
-        <div class="mt-5 pt-5 hairline-t space-y-3 text-[15.5px]">
-          <p class="m-0"><span class="font-mono-meta mr-2" style="color:var(--muted);">繋ぎ</span>${escapeHtml(tr.seam)}</p>
-          <p class="m-0"><span class="font-mono-meta mr-2" style="color:var(--muted);">質感</span>${escapeHtml(tr.tex)}</p>
+        <!-- Liner Note Text (Disc Guide Essays) -->
+        <div class="mt-5 pt-5 hairline-t space-y-5 text-[15px] sm:text-[15.5px]">
+          <div>
+            <div class="font-upper text-[11px] mb-1.5" style="color:var(--accent); letter-spacing:0.12em;">SEAM｜前の曲からの繋ぎ</div>
+            <p class="m-0 leading-[1.95]" style="color:var(--ink);">${escapeHtml(tr.seam)}</p>
+          </div>
+          <div class="pt-4 hairline-t">
+            <div class="font-upper text-[11px] mb-1.5" style="color:var(--muted); letter-spacing:0.12em;">TEXTURE｜音の質感と聴きどころ</div>
+            <p class="m-0 leading-[1.95]" style="color:var(--ink);">${escapeHtml(tr.tex)}</p>
+          </div>
         </div>
 
         <!-- 4 Engi Layers -->
@@ -1128,9 +1137,8 @@
                 <div class="text-[13.5px] leading-snug mt-0.5" style="color:var(--muted);">${escapeHtml(t.artist)}</div>
               </div>
             </div>
-            <div class="flex items-baseline gap-3.5 font-mono-meta text-xs sm:text-[13px] flex-shrink-0 pl-[80px] sm:pl-0" style="color:var(--muted);">
-              <span style="color:${t.io === 'OUT' ? 'var(--accent)' : 'var(--muted)'};">${t.io}</span>
-              <span>${t.temp}</span>
+            <div class="flex flex-wrap sm:flex-nowrap items-baseline gap-x-3 gap-y-0.5 font-mono-meta text-xs sm:text-[13px] flex-shrink-0 pl-[80px] sm:pl-0" style="color:var(--muted);">
+              <span style="color:var(--accent);">${escapeHtml(t.genre)}<span class="hidden md:inline" style="color:var(--muted);"> / ${escapeHtml(t.subgenre)}</span></span>
               <span>${t.year}</span>
               <span class="w-10 text-right">${t.dur}</span>
             </div>
