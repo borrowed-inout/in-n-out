@@ -449,7 +449,11 @@
     <!-- 1. Minimal Editorial Masthead + Playlist Link -->
     <header class="pb-7 sm:pb-8 hairline-b">
       <div class="flex flex-wrap items-center justify-between gap-2 font-upper text-xs sm:text-sm" style="color:var(--muted);">
-        <span>IN 'N OUT — PERSONAL DISC GUIDE</span>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <a href="../" class="ctrl-link font-mono-meta text-xs" style="min-height:36px; padding:4px 0; color:var(--accent); text-decoration:none;">← INDEX</a>
+          <span style="color:var(--line);">/</span>
+          <span>IN 'N OUT — VOL. 01</span>
+        </div>
         <span class="font-mono-meta" style="color:var(--muted);">INO-001 · 22 TRACKS · 105:19</span>
       </div>
 
@@ -458,7 +462,7 @@
       </h1>
 
       <p class="mt-3 sm:mt-4 max-w-2xl text-[15px] sm:text-[16px]" style="color:var(--muted);">
-        曇天のヴィブラフォンからシカゴの交差点、螺旋の深層ジャズ、そして深夜の霧へ。数珠のひと玉を「円環の流れ」と「縁起の系譜」から静かに辿る、105分の記録。
+        曇天のヴィブラフォンからシカゴの交差点、螺旋の深層ジャズ、そして深夜の霧へ。数珠のひと玉を「円環の流れ」と「邂逅の系譜」から静かに辿る、105分の記録。
       </p>
 
       <!-- Playlist Listening CTA (Configurable via PLAYLIST_URL) -->
@@ -476,7 +480,7 @@
       <!-- [Mobile #2 / PC Left 7-Col] Structural Maps + Coupled 4 Constellations -->
       <section id="diagramSection" class="area-diagram scroll-target pt-8 lg:pt-0 hairline-t lg:border-t-0" aria-label="Structural Diagrams and Constellations">
         <div class="pb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <span class="font-upper text-xs sm:text-sm" style="color:var(--muted);">Structural Maps｜円環と縁起の地図</span>
+          <span class="font-upper text-xs sm:text-sm" style="color:var(--muted);">Structural Maps｜円環と邂逅の地図</span>
           <span class="font-mono-meta" style="color:var(--muted);">22 NODES</span>
         </div>
 
@@ -487,8 +491,8 @@
             <span class="mode-seg-sub text-sm mt-0.5">円環図（曲順の流れ）</span>
           </button>
           <button type="button" id="tabNet" role="tab" aria-selected="false" class="mode-seg">
-            <span class="font-mono-meta text-xs" style="letter-spacing:0.08em;">02 · INDRA'S NET</span>
-            <span class="mode-seg-sub text-sm mt-0.5">縁起図（時代と系譜）</span>
+            <span class="font-mono-meta text-xs" style="letter-spacing:0.08em;">02 · RESONANCE NET</span>
+            <span class="mode-seg-sub text-sm mt-0.5">邂逅図（時代と系譜）</span>
           </button>
         </div>
 
@@ -516,9 +520,9 @@
             <span>← 左右にスワイプ、または時代をタップ →</span>
           </div>
           <div class="grid grid-cols-3 gap-1.5 font-mono-meta text-xs">
-            <button type="button" onclick="scrollNetToEra(0)" class="era-jump-btn">因 1956–75</button>
-            <button type="button" onclick="scrollNetToEra(1)" class="era-jump-btn">縁 1980–02</button>
-            <button type="button" onclick="scrollNetToEra(2)" class="era-jump-btn">果 2003–24</button>
+            <button type="button" onclick="scrollNetToEra(0)" class="era-jump-btn">源流 1956–75</button>
+            <button type="button" onclick="scrollNetToEra(1)" class="era-jump-btn">同時代 1980–02</button>
+            <button type="button" onclick="scrollNetToEra(2)" class="era-jump-btn">波及 2003–24</button>
           </div>
         </div>
 
@@ -564,9 +568,9 @@
 
     </main>
 
-    <footer class="mt-16 pt-6 hairline-t flex flex-wrap items-center justify-between gap-2 font-mono-meta text-xs" style="color:var(--muted);">
-      <span>IN 'N OUT VOL.01 — VIBRAPHONE, MIST &amp; SPIRAL REED</span>
-      <span>PERSONAL DISC GUIDE</span>
+    <footer class="mt-16 pt-6 hairline-t flex flex-wrap items-center justify-between gap-3 font-mono-meta text-xs" style="color:var(--muted);">
+      <a href="../" class="ctrl-link font-mono-meta text-xs" style="color:var(--accent); text-decoration:none;">← ARCHIVE INDEX（IN 'N OUT）</a>
+      <span>IN 'N OUT VOL.01 — PERSONAL DISC GUIDE</span>
     </footer>
 
   </div>
@@ -761,7 +765,7 @@
           </div>
         ` : ""}
         <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs" style="color:var(--muted);">
-          <span>曲を流しながら、解説・円環図・縁起図を行き来して105分の繋がりを辿れます。</span>
+          <span>曲を流しながら、解説・円環図・邂逅図を行き来して105分の繋がりを辿れます。</span>
           <div class="flex items-center gap-4 lg:hidden font-mono-meta">
             <button type="button" onclick="scrollToElement(document.getElementById('diagramSection'))" class="ctrl-link text-xs" style="min-height:36px; padding:4px 0; color:var(--accent);">構造図へ ↓</button>
             <button type="button" onclick="scrollToElement(document.getElementById('tracklistSection'))" class="ctrl-link text-xs" style="min-height:36px; padding:4px 0;">全22曲 ↓</button>
@@ -1086,9 +1090,9 @@
         <rect width="${W}" height="${H}" fill="${BG}"/>
         <line x1="292" y1="38" x2="292" y2="770" stroke="${LINE}" stroke-dasharray="2 4"/>
         <line x1="536" y1="38" x2="536" y2="770" stroke="${LINE}" stroke-dasharray="2 4"/>
-        <text x="162" y="28" text-anchor="middle" font-size="12.5" fill="${MUTED}" letter-spacing="1.2" font-family="'IBM Plex Mono','Menlo',monospace">因｜1956–1975</text>
-        <text x="414" y="28" text-anchor="middle" font-size="12.5" fill="${MUTED}" letter-spacing="1.2" font-family="'IBM Plex Mono','Menlo',monospace">縁｜1980–2002</text>
-        <text x="648" y="28" text-anchor="middle" font-size="12.5" fill="${MUTED}" letter-spacing="1.2" font-family="'IBM Plex Mono','Menlo',monospace">果｜2003–2024</text>
+        <text x="162" y="28" text-anchor="middle" font-size="12.5" fill="${MUTED}" letter-spacing="1.2" font-family="'IBM Plex Mono','Menlo',monospace">源流｜1956–1975</text>
+        <text x="414" y="28" text-anchor="middle" font-size="12.5" fill="${MUTED}" letter-spacing="1.2" font-family="'IBM Plex Mono','Menlo',monospace">同時代｜1980–2002</text>
+        <text x="648" y="28" text-anchor="middle" font-size="12.5" fill="${MUTED}" letter-spacing="1.2" font-family="'IBM Plex Mono','Menlo',monospace">波及｜2003–2024</text>
         ${bandBg}${mirrors}${edges}${nodes}
       </svg>`;
     }
@@ -1218,7 +1222,7 @@
       if (!selectedOrder) {
         box.innerHTML = `
           <div class="pb-3 hairline-b font-upper text-xs sm:text-sm" style="color:var(--muted);">Selected Track</div>
-          <p class="mt-4 text-[15px]" style="color:var(--muted);">下の構造図やトラックリストから1曲を選ぶと、「繋ぎ・質感」と「因・縁・果・鏡」が表示されます。</p>`;
+          <p class="mt-4 text-[15px]" style="color:var(--muted);">下の構造図やトラックリストから1曲を選ぶと、「繋ぎ・質感」と「源流・同時代・波及・共鳴」が表示されます。</p>`;
         return;
       }
 
@@ -1282,10 +1286,10 @@
 
         <!-- 4 Engi Layers -->
         <div class="mt-5 pt-2 hairline-t">
-          ${engiBlock(roots, "因 / ROOTS（影響を受けた源流）", e => e.from)}
-          ${engiBlock(peers, "縁 / PEERS（同時代・並列の磁場）", e => e.from === tr.order ? e.to : e.from)}
-          ${engiBlock(fruits, "果 / OFFSPRING（波及・継承した先）", e => e.to)}
-          ${engiBlock(mirs, "鏡 / RESONANCE（時代を超えた共鳴）", m => m.from === tr.order ? m.to : m.from)}
+          ${engiBlock(roots, "源流 / ROOTS（影響を受けた源流）", e => e.from)}
+          ${engiBlock(peers, "同時代 / PEERS（同時代・並列の磁場）", e => e.from === tr.order ? e.to : e.from)}
+          ${engiBlock(fruits, "波及 / OFFSPRING（波及・継承した先）", e => e.to)}
+          ${engiBlock(mirs, "共鳴 / RESONANCE（時代を超えた邂逅）", m => m.from === tr.order ? m.to : m.from)}
         </div>
 
         <!-- Prev / Next / Apple Music Link -->
@@ -1395,7 +1399,7 @@
       if (cap) {
         cap.textContent = mode === "ring"
           ? "時計回りに 01 → 22 → 01 へ還る105分の全体軌道。番号または点をタップすると下の選択バーと解説が連動します。"
-          : "1956–2024年の時代軸（因・縁・果）と4つの磁場から、曲同士の歴史的影響と並列の縁を俯瞰します。";
+          : "1956–2024年の時代軸（源流・同時代・波及）と4つの磁場から、曲同士の歴史的影響と偶発的な邂逅を俯瞰します。";
       }
 
       const axisActBtn = document.getElementById("axisAct");
