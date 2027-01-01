@@ -458,6 +458,24 @@
     .progress-fill {
       animation: progressLine 10s linear forwards;
     }
+
+    #inspectorSection {
+      touch-action: pan-y;
+    }
+    @keyframes inspectorInNext {
+      from { opacity: 0.35; transform: translateX(14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes inspectorInPrev {
+      from { opacity: 0.35; transform: translateX(-14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .inspector-swipe-next {
+      animation: inspectorInNext 0.18s ease-out;
+    }
+    .inspector-swipe-prev {
+      animation: inspectorInPrev 0.18s ease-out;
+    }
   </style>
 </head>
 <body class="antialiased">
@@ -1825,6 +1843,50 @@
         if (mode === "ring") renderAll();
       }
     });
+
+    function stepTrack(delta) {
+      const cur = selectedOrder || 1;
+      const next = ((cur - 1 + delta + TRACKS.length) % TRACKS.length) + 1;
+      pick(next, "nav");
+      const box = document.getElementById("inspector");
+      if (box) {
+        box.classList.remove("inspector-swipe-next", "inspector-swipe-prev");
+        void box.offsetWidth;
+        box.classList.add(delta > 0 ? "inspector-swipe-next" : "inspector-swipe-prev");
+      }
+    }
+
+    (function bindInspectorNav() {
+      const sec = document.getElementById("inspectorSection");
+      if (sec) {
+        let sx = 0, sy = 0, active = false;
+        sec.addEventListener("touchstart", e => {
+          if (e.touches.length !== 1) { active = false; return; }
+          if (e.target.closest("a, button, iframe")) { active = false; return; }
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+          active = true;
+        }, { passive: true });
+        sec.addEventListener("touchend", e => {
+          if (!active || !e.changedTouches.length) return;
+          active = false;
+          const sel = window.getSelection ? String(window.getSelection()) : "";
+          if (sel) return;
+          const dx = e.changedTouches[0].clientX - sx;
+          const dy = e.changedTouches[0].clientY - sy;
+          if (Math.abs(dx) >= 56 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            stepTrack(dx < 0 ? 1 : -1);
+          }
+        }, { passive: true });
+      }
+      window.addEventListener("keydown", e => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const t = e.target;
+        if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+        if (e.key === "ArrowRight") stepTrack(1);
+        else if (e.key === "ArrowLeft") stepTrack(-1);
+      });
+    })();
 
     renderPlaylistBar();
     renderAll();

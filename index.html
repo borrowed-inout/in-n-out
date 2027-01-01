@@ -370,7 +370,7 @@
         const coversHtml = (ed.covers && ed.covers.length === 4)
           ? `<a href="${escapeHtml(ed.href)}" class="edition-cover-link block" aria-label="Vol.${escapeHtml(ed.number)} ${escapeHtml(ed.title)} を開く">
               <div class="contact-sheet">
-                ${ed.covers.map(c => `<img src="${escapeHtml(c.src)}" alt="${escapeHtml(c.alt)}" />`).join("")}
+                ${ed.covers.map(c => `<img src="${escapeHtml(c.src)}" alt="${escapeHtml(c.alt)}" loading="lazy" decoding="async" />`).join("")}
               </div>
             </a>`
           : `<a href="${escapeHtml(ed.href)}" class="block hairline aspect-square flex items-center justify-center font-mono-meta" style="background:var(--surface); color:var(--muted);">VOL.${escapeHtml(ed.number)}</a>`;
