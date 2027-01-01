@@ -180,6 +180,69 @@
       color: rgba(251, 251, 249, 0.86) !important;
     }
 
+
+    /* 2-Axis Filter Switch (4 Acts vs 4 Constellations) */
+    .axis-tabs {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .axis-tab {
+      min-height: 38px;
+      padding: 6px 11px;
+      background: var(--bg);
+      color: var(--muted);
+      border: 0;
+      font-size: 12.5px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .axis-tab + .axis-tab {
+      border-left: 1px solid var(--line);
+    }
+    .axis-tab:hover {
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .axis-tab-active {
+      background: var(--ink) !important;
+      color: #FBFBF9 !important;
+    }
+
+    .cross-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 4px 9px;
+      background: var(--bg);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 12px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .cross-chip:hover {
+      background: var(--accent);
+      color: #FBFBF9;
+    }
+
+    .act-chapter {
+      margin-top: 24px;
+      padding: 12px 0 10px 0;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--line);
+    }
+    .act-chapter:first-child {
+      margin-top: 10px;
+      border-top: 0;
+    }
+    .act-chapter-dim {
+      opacity: 0.36;
+    }
+
     /* Compact Constellation Filter Tiles (coupled directly above diagram) */
     .band-grid {
       display: grid;
@@ -431,12 +494,16 @@
 
         <p id="modeCaption" class="mt-2.5 mb-0 text-xs sm:text-sm" style="color:var(--muted);"></p>
 
-        <!-- Coupled 4 Constellations Filter (Right Above Canvas — Zero Jump Needed!) -->
+        <!-- Coupled 2-Axis Filter: 4 Acts (Time) <-> 4 Constellations (Lineage) -->
         <div class="mt-4 pt-4 hairline-t">
-          <div class="flex items-center justify-between gap-2 mb-2.5">
-            <span class="font-upper text-xs" style="color:var(--muted);">Constellations｜4つの磁場で絞り込む</span>
-            <button type="button" id="btnAllBands" onclick="clearBandFilter()" class="ctrl-link font-mono-meta text-xs" style="min-height:36px; padding:4px 0;">ALL (22)</button>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="axis-tabs" role="tablist" aria-label="Filter Axis">
+              <button type="button" id="axisAct" role="tab" onclick="setFilterAxis('act')" class="axis-tab axis-tab-active">時間軸｜4つの幕</button>
+              <button type="button" id="axisBand" role="tab" onclick="setFilterAxis('band')" class="axis-tab">系譜軸｜4つの磁場</button>
+            </div>
+            <button type="button" id="btnAllBands" onclick="clearAllFilters()" class="ctrl-link font-mono-meta text-xs" style="min-height:36px; padding:4px 0;">ALL (22)</button>
           </div>
+          <p id="filterAxisHint" class="mt-0 mb-2.5 text-xs" style="color:var(--muted);"></p>
           <div id="sceneList" class="band-grid"></div>
         </div>
 
@@ -582,8 +649,49 @@
       "Act III 入口（12）と Act IV 深部（19–20）に配され、過度な熱を静める室内楽の余白。"
     ];
 
+    const ACTS = [
+      {
+        key: "Act I",
+        code: "ACT I",
+        range: "01–05",
+        dur: "20:46",
+        title: "曇天の水脈と乾いた脈動",
+        short: "曇天の水脈と脈動",
+        intent: "湿度の低い透明なシンセの水脈に、少しずつ乾いたスネアとヴィブラフォンの輪郭を浮かび上がらせる導入。"
+      },
+      {
+        key: "Act II",
+        code: "ACT II",
+        range: "06–11",
+        dur: "26:56",
+        title: "変拍子の幾何学とシカゴの交差点",
+        short: "幾何学と反転点",
+        intent: "Tortoise 周辺の軽やかな風と東京の鋭利なピアノを経由し、ホーンの参入でジャズ側へ世界を反転させる蝶番の幕。"
+      },
+      {
+        key: "Act III",
+        code: "ACT III",
+        range: "12–17",
+        dur: "33:29",
+        title: "冷たいサックスと螺旋を描く深層ジャズ",
+        short: "螺旋の深層ジャズ",
+        intent: "乾いたアルトの陰影からオーボエ、ワルツのモード、鋭いフリーの螺旋へと高揚を段階的に引き上げる中核。"
+      },
+      {
+        key: "Act IV",
+        code: "ACT IV",
+        range: "18–22",
+        dur: "24:08",
+        title: "ハープの冷却と深夜の霧への着地",
+        short: "ハープと深夜の霧",
+        intent: "スピリチュアルの熱をハープと硬質なギター、ドラムレス三重奏で冷やし、静寂の余白を残して円環を閉じる終幕。"
+      }
+    ];
+
     let mode = "ring";
+    let filterAxis = "act";
     let selectedOrder = 1;
+    let highlightAct = null;
     let highlightBand = null;
     let autoTimer = null;
     let embedOpen = false;
@@ -616,6 +724,16 @@
       LINEAGE.forEach(e => { if (e.from === order) s.add(e.to); if (e.to === order) s.add(e.from); });
       MIRRORS.forEach(m => { if (m.from === order) s.add(m.to); if (m.to === order) s.add(m.from); });
       return s;
+    }
+
+    function hasActiveFilter() {
+      return highlightAct !== null || highlightBand !== null;
+    }
+
+    function matchesActiveFilter(tr) {
+      if (highlightAct !== null) return tr.act === highlightAct;
+      if (highlightBand !== null) return tr.band === highlightBand;
+      return true;
     }
 
     function renderPlaylistBar() {
@@ -701,8 +819,9 @@
       };
 
       const conn = selectedOrder ? getConnectedSet(selectedOrder) : null;
+      const filt = hasActiveFilter();
       const isMatch = p => {
-        if (highlightBand !== null) return p.band === highlightBand;
+        if (filt) return matchesActiveFilter(p);
         if (selectedOrder) return conn.has(p.order);
         return true;
       };
@@ -710,19 +829,19 @@
       const chords = MIRRORS.map(r => {
         const a = pts[r.from - 1], b = pts[r.to - 1];
         const qx = cx + ((a.x + b.x) / 2 - cx) * 0.2, qy = cy + ((a.y + b.y) / 2 - cy) * 0.2;
-        const hi = highlightBand !== null
-          ? (a.band === highlightBand || b.band === highlightBand)
+        const hi = filt
+          ? (matchesActiveFilter(a) || matchesActiveFilter(b))
           : (selectedOrder && (r.from === selectedOrder || r.to === selectedOrder));
-        const op = (highlightBand !== null || selectedOrder) ? (hi ? 0.92 : 0.1) : 0.42;
+        const op = (filt || selectedOrder) ? (hi ? 0.92 : 0.1) : 0.42;
         return `<path d="M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${qx.toFixed(1)} ${qy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}" fill="none" stroke="${ACCENT}" stroke-width="${hi ? 1.8 : 0.9}" stroke-opacity="${op}" stroke-dasharray="3 3"/>`;
       }).join("");
 
       const flows = pts.map((p, i) => {
         const pNext = pts[(i + 1) % n], isRet = i === n - 1;
         let hi = false;
-        if (highlightBand !== null) hi = p.band === highlightBand && pNext.band === highlightBand;
+        if (filt) hi = matchesActiveFilter(p) && matchesActiveFilter(pNext);
         else if (selectedOrder) hi = selectedOrder === p.order || selectedOrder === pNext.order;
-        const op = (highlightBand !== null || selectedOrder) ? (hi ? 0.95 : 0.14) : (isRet ? 0.45 : 0.65);
+        const op = (filt || selectedOrder) ? (hi ? 0.95 : 0.14) : (isRet ? 0.45 : 0.65);
         return `<path d="${seg(i)}" fill="none" stroke="${hi ? ACCENT : INK}" stroke-width="${hi ? 2.2 : 1.25}" stroke-opacity="${op}" ${isRet ? 'stroke-dasharray="4 4"' : ''}/>`;
       }).join("");
 
@@ -730,14 +849,14 @@
         const active = selectedOrder === p.order;
         const match = isMatch(p);
         const [tx, ty] = polar(p.angle, rNum - 11);
-        return `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="${active || (highlightBand !== null && match) ? ACCENT : LINE}" stroke-width="${active ? 1.2 : 0.8}" stroke-opacity="${match ? 0.9 : 0.2}"/>`;
+        return `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="${active || (filt && match) ? ACCENT : LINE}" stroke-width="${active ? 1.2 : 0.8}" stroke-opacity="${match ? 0.9 : 0.2}"/>`;
       }).join("");
 
       const nodes = pts.map(p => {
         const active = selectedOrder === p.order;
         const match = isMatch(p);
-        const bandHi = highlightBand !== null && p.band === highlightBand;
-        const hiNode = active || bandHi;
+        const fHi = filt && matchesActiveFilter(p);
+        const hiNode = active || fHi;
         const col = hiNode ? ACCENT : INK;
         const dot = hiNode
           ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 8.0 : 7.0}" fill="${BG}" stroke="${ACCENT}" stroke-width="1.8"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 4.0 : 3.2}" fill="${ACCENT}"/>`
@@ -751,10 +870,15 @@
         </g>`;
       }).join("");
 
-      const centerSub = highlightBand !== null
-        ? BANDS[highlightBand].code + " (" + TRACKS.filter(t => t.band === highlightBand).length + "曲)"
-        : (selectedOrder ? "NO." + String(selectedOrder).padStart(2, "0") : "105:19 ↻");
+      const centerSub = highlightAct !== null
+        ? highlightAct.toUpperCase() + " (" + TRACKS.filter(t => t.act === highlightAct).length + "曲)"
+        : (highlightBand !== null
+          ? BANDS[highlightBand].code + " (" + TRACKS.filter(t => t.band === highlightBand).length + "曲)"
+          : (selectedOrder ? "NO." + String(selectedOrder).padStart(2, "0") : "105:19 ↻"));
+      const qCol = k => (highlightAct === k ? ACCENT : MUTED);
+      const qWt = k => (highlightAct === k ? "700" : "400");
 
+      const actHitAttr = k => `class="act-hit" data-act="${k}" style="cursor:pointer;"`;
       return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block">
         <rect width="${W}" height="${H}" fill="${BG}"/>
         <circle cx="${cx}" cy="${cy}" r="142" fill="none" stroke="${LINE}" stroke-dasharray="2 3"/>
@@ -764,11 +888,11 @@
         ${ticks}${chords}${flows}${nodes}
         <text x="${cx}" y="${cy - 12}" text-anchor="middle" font-size="9.5" fill="${MUTED}" letter-spacing="1.6" font-family="'Jost','Futura',sans-serif">IN 'N OUT</text>
         <text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="14.5" fill="${INK}" font-family="'Jost','Futura',sans-serif">Vol. 01</text>
-        <text x="${cx}" y="${cy + 22}" text-anchor="middle" font-size="10.5" fill="${highlightBand !== null || selectedOrder ? ACCENT : MUTED}" font-family="'IBM Plex Mono','Menlo',monospace">${escapeHtml(centerSub)}</text>
-        <text x="14" y="24" font-size="10.5" fill="${MUTED}" letter-spacing="0.8" font-family="'Jost','Noto Serif JP',sans-serif">ACT IV 深夜の霧</text>
-        <text x="${W - 14}" y="24" text-anchor="end" font-size="10.5" fill="${MUTED}" letter-spacing="0.8" font-family="'Jost','Noto Serif JP',sans-serif">ACT I 曇天の水脈 ↻</text>
-        <text x="14" y="${H - 12}" font-size="10.5" fill="${MUTED}" letter-spacing="0.8" font-family="'Jost','Noto Serif JP',sans-serif">ACT III 螺旋ジャズ</text>
-        <text x="${W - 14}" y="${H - 12}" text-anchor="end" font-size="10.5" fill="${MUTED}" letter-spacing="0.8" font-family="'Jost','Noto Serif JP',sans-serif">ACT II 幾何学と反転</text>
+        <text x="${cx}" y="${cy + 22}" text-anchor="middle" font-size="10.5" fill="${filt || selectedOrder ? ACCENT : MUTED}" font-family="'IBM Plex Mono','Menlo',monospace">${escapeHtml(centerSub)}</text>
+        <text ${actHitAttr('Act IV')} x="14" y="24" font-size="10.5" font-weight="${qWt('Act IV')}" fill="${qCol('Act IV')}" letter-spacing="0.8" font-family="'Jost','Noto Serif JP',sans-serif">ACT IV 深夜の霧</text>
+        <text ${actHitAttr('Act I')} x="${W - 14}" y="24" text-anchor="end" font-size="10.5" font-weight="${qWt('Act I')}" fill="${qCol('Act I')}" letter-spacing="0.8" font-family="'Jost','Noto Serif JP',sans-serif">ACT I 曇天の水脈 ↻</text>
+        <text ${actHitAttr('Act III')} x="14" y="${H - 12}" font-size="10.5" font-weight="${qWt('Act III')}" fill="${qCol('Act III')}" letter-spacing="0.8" font-family="'Jost','Noto Serif JP',sans-serif">ACT III 螺旋ジャズ</text>
+        <text ${actHitAttr('Act II')} x="${W - 14}" y="${H - 12}" text-anchor="end" font-size="10.5" font-weight="${qWt('Act II')}" fill="${qCol('Act II')}" letter-spacing="0.8" font-family="'Jost','Noto Serif JP',sans-serif">ACT II 幾何学と反転</text>
       </svg>`;
     }
 
@@ -796,8 +920,9 @@
       };
       const laid = [...layout(pts.filter(p => p.angle < 180), true), ...layout(pts.filter(p => p.angle >= 180), false)];
       const conn = selectedOrder ? getConnectedSet(selectedOrder) : null;
+      const filt = hasActiveFilter();
       const isMatch = p => {
-        if (highlightBand !== null) return p.band === highlightBand;
+        if (filt) return matchesActiveFilter(p);
         if (selectedOrder) return conn.has(p.order);
         return true;
       };
@@ -805,25 +930,25 @@
       const chords = MIRRORS.map(r => {
         const a = pts[r.from - 1], b = pts[r.to - 1];
         const qx = cx + ((a.x + b.x) / 2 - cx) * 0.2, qy = cy + ((a.y + b.y) / 2 - cy) * 0.2;
-        const hi = highlightBand !== null
-          ? (a.band === highlightBand || b.band === highlightBand)
+        const hi = filt
+          ? (matchesActiveFilter(a) || matchesActiveFilter(b))
           : (selectedOrder && (r.from === selectedOrder || r.to === selectedOrder));
-        const op = (highlightBand !== null || selectedOrder) ? (hi ? 0.9 : 0.12) : 0.42;
+        const op = (filt || selectedOrder) ? (hi ? 0.9 : 0.12) : 0.42;
         return `<path d="M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${qx.toFixed(1)} ${qy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}" fill="none" stroke="${ACCENT}" stroke-width="${hi ? 1.6 : 0.9}" stroke-opacity="${op}" stroke-dasharray="3 3"/>`;
       }).join("");
 
       const flows = pts.map((p, i) => {
         const pNext = pts[(i + 1) % n], isRet = i === n - 1;
         let hi = false;
-        if (highlightBand !== null) hi = p.band === highlightBand && pNext.band === highlightBand;
+        if (filt) hi = matchesActiveFilter(p) && matchesActiveFilter(pNext);
         else if (selectedOrder) hi = selectedOrder === p.order || selectedOrder === pNext.order;
-        const op = (highlightBand !== null || selectedOrder) ? (hi ? 0.95 : 0.16) : (isRet ? 0.45 : 0.65);
+        const op = (filt || selectedOrder) ? (hi ? 0.95 : 0.16) : (isRet ? 0.45 : 0.65);
         return `<path d="${seg(i)}" fill="none" stroke="${hi ? ACCENT : INK}" stroke-width="${hi ? 2.2 : 1.35}" stroke-opacity="${op}" ${isRet ? 'stroke-dasharray="4 4"' : ''}/>`;
       }).join("");
 
       const leaders = laid.map(it => {
         const [ex, ey] = polar(it.p.angle, Math.max(it.p.r + 13, rHalo + 4));
-        const hi = selectedOrder === it.p.order || (highlightBand !== null && it.p.band === highlightBand);
+        const hi = selectedOrder === it.p.order || (filt && matchesActiveFilter(it.p));
         const dim = !isMatch(it.p);
         return `<polyline points="${it.p.x.toFixed(1)},${it.p.y.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)} ${it.lx.toFixed(1)},${it.ly.toFixed(1)}" fill="none" stroke="${hi ? ACCENT : LINE}" stroke-width="${hi ? 1.1 : 0.85}" stroke-opacity="${dim ? 0.25 : 1}"/>`;
       }).join("");
@@ -832,12 +957,12 @@
         const p = it.p, tx = it.lx + (it.right ? 7 : -7), anc = it.right ? "start" : "end";
         const dim = !isMatch(p);
         const active = selectedOrder === p.order;
-        const bandHi = highlightBand !== null && p.band === highlightBand;
-        const col = (active || bandHi) ? ACCENT : INK;
+        const fHi = filt && matchesActiveFilter(p);
+        const col = (active || fHi) ? ACCENT : INK;
         const rx = it.right ? tx - 4 : tx - 172;
         return `<g class="hit" data-order="${p.order}" opacity="${dim ? 0.2 : 1}">
           <rect x="${rx.toFixed(1)}" y="${(it.ly - 17).toFixed(1)}" width="176" height="36" fill="transparent"/>
-          <text x="${tx.toFixed(1)}" y="${(it.ly - 1).toFixed(1)}" text-anchor="${anc}" font-size="13.5" font-weight="${active || bandHi ? 700 : 500}" fill="${col}" font-family="'Jost','Futura','Noto Serif JP',sans-serif">${String(p.order).padStart(2,'0')} ${escapeHtml(p.artist.slice(0,14))}</text>
+          <text x="${tx.toFixed(1)}" y="${(it.ly - 1).toFixed(1)}" text-anchor="${anc}" font-size="13.5" font-weight="${active || fHi ? 700 : 500}" fill="${col}" font-family="'Jost','Futura','Noto Serif JP',sans-serif">${String(p.order).padStart(2,'0')} ${escapeHtml(p.artist.slice(0,14))}</text>
           <text x="${tx.toFixed(1)}" y="${(it.ly + 14).toFixed(1)}" text-anchor="${anc}" font-size="12.2" fill="${MUTED}">${escapeHtml(p.name.slice(0,19))}</text>
         </g>`;
       }).join("");
@@ -845,14 +970,23 @@
       const nodes = pts.map(p => {
         const active = selectedOrder === p.order;
         const dim = !isMatch(p);
-        const bandHi = highlightBand !== null && p.band === highlightBand;
-        const hiNode = active || bandHi;
+        const fHi = filt && matchesActiveFilter(p);
+        const hiNode = active || fHi;
         const dot = hiNode
           ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 8.2 : 7.0}" fill="${BG}" stroke="${ACCENT}" stroke-width="1.8"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 4.0 : 3.2}" fill="${ACCENT}"/>`
           : `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5.4" fill="${BG}" stroke="${INK}" stroke-width="1.1"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.1" fill="${INK}"/>`;
         return `<g class="hit" data-order="${p.order}" opacity="${dim ? 0.2 : 1}"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="20" fill="transparent"/>${dot}</g>`;
       }).join("");
 
+      const centerSub = highlightAct !== null
+        ? highlightAct.toUpperCase() + " (" + TRACKS.filter(t => t.act === highlightAct).length + "曲)"
+        : (highlightBand !== null
+          ? BANDS[highlightBand].code + " (" + TRACKS.filter(t => t.band === highlightBand).length + "曲)"
+          : "105:19 ↻");
+      const qCol = k => (highlightAct === k ? ACCENT : MUTED);
+      const qWt = k => (highlightAct === k ? "700" : "400");
+
+      const actHitAttr = k => `class="act-hit" data-act="${k}" style="cursor:pointer;"`;
       return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block">
         <rect width="${W}" height="${H}" fill="${BG}"/>
         <circle cx="${cx}" cy="${cy}" r="174" fill="none" stroke="${LINE}" stroke-dasharray="2 3"/>
@@ -862,11 +996,11 @@
         ${leaders}${chords}${flows}${nodes}
         <text x="${cx}" y="${cy - 16}" text-anchor="middle" font-size="11.5" fill="${MUTED}" letter-spacing="2" font-family="'Jost','Futura',sans-serif">IN 'N OUT</text>
         <text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="17" fill="${INK}" font-family="'Jost','Futura',sans-serif">Vol. 01</text>
-        <text x="${cx}" y="${cy + 24}" text-anchor="middle" font-size="12" fill="${MUTED}" font-family="'IBM Plex Mono','Menlo',monospace">105:19 ↻</text>
-        <text x="24" y="36" font-size="12.5" fill="${MUTED}" letter-spacing="1.2" font-family="'Jost','Futura','Noto Serif JP',sans-serif">ACT IV — 深夜の霧</text>
-        <text x="${W - 24}" y="36" text-anchor="end" font-size="12.5" fill="${MUTED}" letter-spacing="1.2" font-family="'Jost','Futura','Noto Serif JP',sans-serif">ACT I — 曇天の水脈 ↻</text>
-        <text x="24" y="${H - 22}" font-size="12.5" fill="${MUTED}" letter-spacing="1.2" font-family="'Jost','Futura','Noto Serif JP',sans-serif">ACT III — 螺旋のジャズ</text>
-        <text x="${W - 24}" y="${H - 22}" text-anchor="end" font-size="12.5" fill="${MUTED}" letter-spacing="1.2" font-family="'Jost','Futura','Noto Serif JP',sans-serif">ACT II — 幾何学と反転</text>
+        <text x="${cx}" y="${cy + 24}" text-anchor="middle" font-size="12" fill="${filt ? ACCENT : MUTED}" font-family="'IBM Plex Mono','Menlo',monospace">${escapeHtml(centerSub)}</text>
+        <text ${actHitAttr('Act IV')} x="24" y="36" font-size="12.5" font-weight="${qWt('Act IV')}" fill="${qCol('Act IV')}" letter-spacing="1.2" font-family="'Jost','Futura','Noto Serif JP',sans-serif">ACT IV — 深夜の霧</text>
+        <text ${actHitAttr('Act I')} x="${W - 24}" y="36" text-anchor="end" font-size="12.5" font-weight="${qWt('Act I')}" fill="${qCol('Act I')}" letter-spacing="1.2" font-family="'Jost','Futura','Noto Serif JP',sans-serif">ACT I — 曇天の水脈 ↻</text>
+        <text ${actHitAttr('Act III')} x="24" y="${H - 22}" font-size="12.5" font-weight="${qWt('Act III')}" fill="${qCol('Act III')}" letter-spacing="1.2" font-family="'Jost','Futura','Noto Serif JP',sans-serif">ACT III — 螺旋のジャズ</text>
+        <text ${actHitAttr('Act II')} x="${W - 24}" y="${H - 22}" text-anchor="end" font-size="12.5" font-weight="${qWt('Act II')}" fill="${qCol('Act II')}" letter-spacing="1.2" font-family="'Jost','Futura','Noto Serif JP',sans-serif">ACT II — 幾何学と反転</text>
         ${labels}
       </svg>`;
     }
@@ -890,14 +1024,17 @@
           }
           row.forEach(rec => pos[rec.order] = rec);
         });
-        const hi = highlightBand === null || highlightBand === bi;
-        return `<rect x="18" y="${y0}" width="${W - 36}" height="${bandH}" fill="${hi && highlightBand === bi ? SURFACE : BG}" stroke="${hi && highlightBand === bi ? ACCENT : LINE}" stroke-width="1"/>
-          <text x="30" y="${y0 + 22}" font-size="13" fill="${hi ? INK : MUTED}" opacity="${hi ? 1 : 0.4}" font-family="'Noto Serif JP',serif">${b.code}　${escapeHtml(b.name)}</text>`;
+        const hasInAct = highlightAct !== null && mems.some(t => t.act === highlightAct);
+        const hi = highlightAct !== null ? hasInAct : (highlightBand === null || highlightBand === bi);
+        const boxHighlight = (highlightBand === bi) || (highlightAct !== null && hasInAct);
+        return `<rect x="18" y="${y0}" width="${W - 36}" height="${bandH}" fill="${boxHighlight ? SURFACE : BG}" stroke="${boxHighlight ? ACCENT : LINE}" stroke-width="1"/>
+          <text x="30" y="${y0 + 22}" font-size="13" fill="${hi ? INK : MUTED}" opacity="${hi ? 1 : 0.35}" font-family="'Noto Serif JP',serif">${b.code}　${escapeHtml(b.name)}</text>`;
       }).join("");
 
       const conn = selectedOrder ? getConnectedSet(selectedOrder) : null;
+      const filt = hasActiveFilter();
       const isMatch = p => {
-        if (highlightBand !== null) return p.band === highlightBand;
+        if (filt) return matchesActiveFilter(p);
         if (selectedOrder) return conn.has(p.order);
         return true;
       };
@@ -907,10 +1044,10 @@
         const dx = b.x - a.x, dy = b.y - a.y, dist = Math.max(1, Math.hypot(dx, dy));
         const sx = a.x + (dx / dist) * 8, sy = a.y + (dy / dist) * 8, ex = b.x - (dx / dist) * 10, ey = b.y - (dy / dist) * 10;
         const mx = (sx + ex) / 2, my = (sy + ey) / 2 - (Math.abs(dy) < 28 ? 14 : 0);
-        const hi = highlightBand !== null
-          ? (a.band === highlightBand || b.band === highlightBand)
+        const hi = filt
+          ? (matchesActiveFilter(a) || matchesActiveFilter(b))
           : (selectedOrder && (e.from === selectedOrder || e.to === selectedOrder));
-        const op = (highlightBand !== null || selectedOrder) ? (hi ? 0.92 : 0.1) : 0.52;
+        const op = (filt || selectedOrder) ? (hi ? 0.92 : 0.1) : 0.52;
         if (e.type === "peer") {
           return `<path d="M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="${hi ? ACCENT : MUTED}" stroke-width="${hi ? 1.8 : 1.1}" stroke-opacity="${op}" stroke-dasharray="2 2"/>`;
         }
@@ -919,18 +1056,18 @@
 
       const mirrors = MIRRORS.map(m => {
         const a = pos[m.from], b = pos[m.to];
-        const hi = highlightBand !== null
-          ? (a.band === highlightBand || b.band === highlightBand)
+        const hi = filt
+          ? (matchesActiveFilter(a) || matchesActiveFilter(b))
           : (selectedOrder && (m.from === selectedOrder || m.to === selectedOrder));
-        const op = (highlightBand !== null || selectedOrder) ? (hi ? 0.9 : 0.08) : 0.36;
+        const op = (filt || selectedOrder) ? (hi ? 0.9 : 0.08) : 0.36;
         return `<path d="M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${((a.x + b.x) / 2 + 22).toFixed(1)} ${((a.y + b.y) / 2).toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}" fill="none" stroke="${ACCENT}" stroke-width="${hi ? 1.6 : 0.9}" stroke-opacity="${op}" stroke-dasharray="4 3"/>`;
       }).join("");
 
       const nodes = Object.values(pos).map(p => {
         const active = selectedOrder === p.order;
         const dim = !isMatch(p);
-        const bandHi = highlightBand !== null && p.band === highlightBand;
-        const hiNode = active || bandHi;
+        const fHi = filt && matchesActiveFilter(p);
+        const hiNode = active || fHi;
         const col = hiNode ? ACCENT : INK;
         const dot = hiNode
           ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 8.0 : 6.8}" fill="${BG}" stroke="${ACCENT}" stroke-width="1.8"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 4.0 : 3.2}" fill="${ACCENT}"/>`
@@ -939,7 +1076,7 @@
           <rect x="${(p.x - 54).toFixed(1)}" y="${(p.y - 16).toFixed(1)}" width="108" height="56" fill="transparent"/>
           ${dot}
           <rect x="${(p.x - 54).toFixed(1)}" y="${(p.y + 8).toFixed(1)}" width="108" height="29" fill="${BG}" fill-opacity="0.92"/>
-          <text x="${p.x.toFixed(1)}" y="${(p.y + 21).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="${active || bandHi ? 700 : 500}" fill="${col}" font-family="'Jost','Futura','Noto Serif JP',sans-serif">${String(p.order).padStart(2,'0')} ${escapeHtml(p.artist.slice(0,11))}</text>
+          <text x="${p.x.toFixed(1)}" y="${(p.y + 21).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="${hiNode ? 700 : 500}" fill="${col}" font-family="'Jost','Futura','Noto Serif JP',sans-serif">${String(p.order).padStart(2,'0')} ${escapeHtml(p.artist.slice(0,11))}</text>
           <text x="${p.x.toFixed(1)}" y="${(p.y + 35).toFixed(1)}" text-anchor="middle" font-size="11.5" fill="${MUTED}" font-family="'IBM Plex Mono','Menlo',monospace">${p.year}</text>
         </g>`;
       }).join("");
@@ -967,31 +1104,94 @@
     function renderBandDrawer() {
       const drawer = document.getElementById("bandDrawer");
       if (!drawer) return;
-      if (highlightBand === null) {
+      if (highlightAct === null && highlightBand === null) {
         drawer.className = "hidden mt-3";
         drawer.innerHTML = "";
         return;
       }
-      const b = BANDS[highlightBand];
-      const members = TRACKS.filter(t => t.band === highlightBand);
+
       drawer.className = "mt-3 hairline p-3.5";
       drawer.style.backgroundColor = "var(--surface)";
       drawer.style.borderLeft = "3px solid var(--accent)";
+
+      if (highlightAct !== null) {
+        const actObj = ACTS.find(a => a.key === highlightAct);
+        const members = TRACKS.filter(t => t.act === highlightAct);
+        const bandCounts = [];
+        BANDS.forEach(b => {
+          const cnt = members.filter(m => m.band === b.id).length;
+          if (cnt > 0) bandCounts.push({ band: b, cnt });
+        });
+        drawer.innerHTML = `
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="font-mono-meta text-xs" style="color:var(--accent);">${actObj.code} · Tr.${actObj.range} · ${actObj.dur}</span>
+            <button type="button" onclick="clearAllFilters()" class="ctrl-link font-mono-meta text-xs" style="min-height:32px; padding:2px 0; color:var(--accent);">解除 ×</button>
+          </div>
+          <div class="text-[15px] font-medium mt-1" style="color:var(--ink);">${escapeHtml(actObj.title)}</div>
+          <div class="text-sm mt-1 leading-relaxed" style="color:var(--muted);">${escapeHtml(actObj.intent)}</div>
+          <div class="mt-3 pt-2.5 hairline-t">
+            <div class="font-mono-meta text-[11px] mb-1.5" style="color:var(--muted);">この幕に交差している磁場（タップで系譜軸へ切替）</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${bandCounts.map(x => `<button type="button" onclick="switchToBand(${x.band.id})" class="cross-chip">
+                <span class="font-mono-meta text-[11px]">${x.band.code}</span>
+                <span>${escapeHtml(x.band.name.replace(/の?磁場$/, ""))}</span>
+                <span class="font-mono-meta text-[11px]">(${x.cnt}曲) →</span>
+              </button>`).join("")}
+            </div>
+          </div>
+          <div class="mt-3 pt-2.5 hairline-t">
+            <div class="font-mono-meta text-[11px] mb-1.5" style="color:var(--muted);">この幕の収録曲</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${members.map(m => {
+                const isSel = selectedOrder === m.order;
+                const bCode = BANDS[m.band].code;
+                return `<button type="button" onclick="pick(${m.order}, 'filter')" class="member-chip ${isSel ? 'member-chip-active' : ''}">
+                  <span class="font-mono-meta text-xs" style="color:${isSel ? '#FBFBF9' : 'var(--accent)'};">${String(m.order).padStart(2,'0')}</span>
+                  <span class="font-latin">${escapeHtml(m.artist)}</span>
+                  <span class="font-mono-meta text-[11px]" style="color:${isSel ? 'rgba(251,251,249,0.82)' : 'var(--muted)'};">${bCode}</span>
+                </button>`;
+              }).join("")}
+            </div>
+          </div>`;
+        return;
+      }
+
+      const b = BANDS[highlightBand];
+      const members = TRACKS.filter(t => t.band === highlightBand);
+      const actCounts = [];
+      ACTS.forEach(a => {
+        const cnt = members.filter(m => m.act === a.key).length;
+        if (cnt > 0) actCounts.push({ act: a, cnt });
+      });
       drawer.innerHTML = `
         <div class="flex items-baseline justify-between gap-2">
           <span class="font-mono-meta text-xs" style="color:var(--accent);">${b.code} · ${members.length} TRACKS</span>
-          <button type="button" onclick="clearBandFilter()" class="ctrl-link font-mono-meta text-xs" style="min-height:32px; padding:2px 0; color:var(--accent);">解除 ×</button>
+          <button type="button" onclick="clearAllFilters()" class="ctrl-link font-mono-meta text-xs" style="min-height:32px; padding:2px 0; color:var(--accent);">解除 ×</button>
         </div>
-        <div class="text-sm mt-1" style="color:var(--ink);">${escapeHtml(BAND_ROLES[highlightBand] || b.desc)}</div>
-        <div class="mt-2.5 flex flex-wrap gap-1.5">
-          ${members.map(m => {
-            const isSel = selectedOrder === m.order;
-            return `<button type="button" onclick="pick(${m.order}, 'band')" class="member-chip ${isSel ? 'member-chip-active' : ''}">
-              <span class="font-mono-meta text-xs" style="color:${isSel ? '#FBFBF9' : 'var(--accent)'};">${String(m.order).padStart(2,'0')}</span>
-              <span class="font-latin">${escapeHtml(m.artist)}</span>
-              <span class="font-mono-meta text-[11px]" style="color:${isSel ? 'rgba(251,251,249,0.8)' : 'var(--muted)'};">${m.act}</span>
-            </button>`;
-          }).join("")}
+        <div class="text-[15px] font-medium mt-1" style="color:var(--ink);">${escapeHtml(b.name)}</div>
+        <div class="text-sm mt-1 leading-relaxed" style="color:var(--muted);">${escapeHtml(BAND_ROLES[highlightBand] || b.desc)}</div>
+        <div class="mt-3 pt-2.5 hairline-t">
+          <div class="font-mono-meta text-[11px] mb-1.5" style="color:var(--muted);">この磁場が跨いでいる幕（タップで時間軸へ切替）</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${actCounts.map(x => `<button type="button" onclick="switchToAct('${x.act.key}')" class="cross-chip">
+              <span class="font-mono-meta text-[11px]">${x.act.code}</span>
+              <span>${escapeHtml(x.act.short)}</span>
+              <span class="font-mono-meta text-[11px]">(${x.cnt}曲) →</span>
+            </button>`).join("")}
+          </div>
+        </div>
+        <div class="mt-3 pt-2.5 hairline-t">
+          <div class="font-mono-meta text-[11px] mb-1.5" style="color:var(--muted);">この磁場の収録曲</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${members.map(m => {
+              const isSel = selectedOrder === m.order;
+              return `<button type="button" onclick="pick(${m.order}, 'filter')" class="member-chip ${isSel ? 'member-chip-active' : ''}">
+                <span class="font-mono-meta text-xs" style="color:${isSel ? '#FBFBF9' : 'var(--accent)'};">${String(m.order).padStart(2,'0')}</span>
+                <span class="font-latin">${escapeHtml(m.artist)}</span>
+                <span class="font-mono-meta text-[11px]" style="color:${isSel ? 'rgba(251,251,249,0.82)' : 'var(--muted)'};">${m.act}</span>
+              </button>`;
+            }).join("")}
+          </div>
         </div>`;
     }
 
@@ -1053,7 +1253,7 @@
 
       box.innerHTML = `
         <div class="pb-3 hairline-b flex flex-wrap items-baseline justify-between gap-2">
-          <span class="font-mono-meta" style="color:var(--muted);">NO.${String(tr.order).padStart(2,'0')} · ${tr.act.toUpperCase()}</span>
+          <span class="font-mono-meta" style="color:var(--muted);">NO.${String(tr.order).padStart(2,'0')} · <button type="button" onclick="focusActFromInspector('${tr.act}')" class="ctrl-link font-mono-meta text-xs" style="min-height:28px; padding:0; color:var(--ink); border-bottom-color:var(--line);">${tr.act.toUpperCase()}（${escapeHtml((ACTS.find(a => a.key === tr.act) || {}).short || '')}）</button></span>
           <span class="font-mono-meta text-xs" style="color:var(--accent);">${escapeHtml(tr.genre)} / ${escapeHtml(tr.subgenre)}</span>
         </div>
 
@@ -1108,43 +1308,78 @@
 
     function renderTracklist() {
       const filterBar = document.getElementById("tracklistFilterBar");
-      if (highlightBand !== null) {
+      if (highlightAct !== null) {
+        const a = ACTS.find(x => x.key === highlightAct);
+        const count = TRACKS.filter(t => t.act === highlightAct).length;
+        filterBar.className = "py-2.5 px-3 hairline-b flex items-center justify-between gap-3 text-sm";
+        filterBar.style.backgroundColor = "var(--surface)";
+        filterBar.innerHTML = `
+          <span style="color:var(--ink);">幕で絞り込み中：<strong class="font-normal" style="color:var(--accent);">${a.code} ${escapeHtml(a.title)}</strong>（${count}曲）</span>
+          <button type="button" onclick="clearAllFilters()" class="ctrl-link font-mono-meta text-xs flex-shrink-0" style="min-height:36px; color:var(--accent);">解除</button>`;
+      } else if (highlightBand !== null) {
         const b = BANDS[highlightBand];
         const count = TRACKS.filter(t => t.band === highlightBand).length;
         filterBar.className = "py-2.5 px-3 hairline-b flex items-center justify-between gap-3 text-sm";
         filterBar.style.backgroundColor = "var(--surface)";
         filterBar.innerHTML = `
-          <span style="color:var(--ink);">磁場強調中：<strong class="font-normal" style="color:var(--accent);">${b.code} ${escapeHtml(b.name)}</strong>（${count}曲）</span>
-          <button type="button" onclick="clearBandFilter()" class="ctrl-link font-mono-meta text-xs flex-shrink-0" style="min-height:36px; color:var(--accent);">解除</button>`;
+          <span style="color:var(--ink);">磁場で絞り込み中：<strong class="font-normal" style="color:var(--accent);">${b.code} ${escapeHtml(b.name)}</strong>（${count}曲）</span>
+          <button type="button" onclick="clearAllFilters()" class="ctrl-link font-mono-meta text-xs flex-shrink-0" style="min-height:36px; color:var(--accent);">解除</button>`;
       } else {
         filterBar.className = "hidden";
         filterBar.innerHTML = "";
       }
 
-      document.getElementById("tracklistHost").innerHTML = TRACKS.map(t => {
-        const active = selectedOrder === t.order;
-        const dim = highlightBand !== null && t.band !== highlightBand;
-        const thumb = ARTWORKS[String(t.order)]
-          ? `<img src="${ARTWORKS[String(t.order)]}" alt="${escapeHtml(t.album)}" class="sleeve-square w-11 h-11 object-cover flex-shrink-0 block" style="border-radius:0px;"/>`
-          : "";
-        return `<div id="track-row-${t.order}" class="track-row ${active ? 'track-row-active' : ''} ${dim ? 'track-row-dim' : ''} py-1.5 flex items-center justify-between gap-1.5 scroll-target">
-          <button type="button" onclick="pick(${t.order}, 'tracklist')" class="track-pick-btn flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-y-1.5 gap-x-5">
-            <div class="flex items-center gap-3 min-w-0 flex-1">
-              <span class="font-mono-meta w-6 flex-shrink-0" style="color:${active ? 'var(--accent)' : 'var(--muted)'};">${String(t.order).padStart(2,'0')}</span>
-              ${thumb}
-              <div class="min-w-0 flex-1">
-                <div class="font-latin text-[15px] leading-snug" style="color:var(--ink); font-weight:${active ? 600 : 400};">${escapeHtml(t.name)}</div>
-                <div class="text-[13.5px] leading-snug mt-0.5" style="color:var(--muted);">${escapeHtml(t.artist)}</div>
+      const filt = hasActiveFilter();
+      document.getElementById("tracklistHost").innerHTML = ACTS.map(actObj => {
+        const actTracks = TRACKS.filter(t => t.act === actObj.key);
+        const actHasMatch = !filt || actTracks.some(t => matchesActiveFilter(t));
+        const actBands = [...new Set(actTracks.map(t => BANDS[t.band].code))].join(" · ");
+
+        const headerHtml = `
+          <div class="act-chapter ${actHasMatch ? '' : 'act-chapter-dim'}">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                <span class="font-mono-meta text-xs" style="color:var(--accent);">${actObj.code}</span>
+                <span class="text-[15.5px] font-medium" style="color:var(--ink);">${escapeHtml(actObj.title)}</span>
+              </div>
+              <div class="flex items-center gap-3 font-mono-meta text-xs" style="color:var(--muted);">
+                <span>Tr.${actObj.range} · ${actObj.dur}</span>
+                <button type="button" onclick="focusActFromInspector('${actObj.key}', true)" class="ctrl-link font-mono-meta text-xs" style="min-height:32px; padding:2px 0; color:var(--accent);">図で見る ↑</button>
               </div>
             </div>
-            <div class="flex flex-wrap sm:flex-nowrap items-baseline gap-x-3 gap-y-0.5 font-mono-meta text-xs sm:text-[13px] flex-shrink-0 pl-[80px] sm:pl-0" style="color:var(--muted);">
-              <span style="color:var(--accent);">${escapeHtml(t.genre)}<span class="hidden md:inline" style="color:var(--muted);"> / ${escapeHtml(t.subgenre)}</span></span>
-              <span>${t.year}</span>
-              <span class="w-10 text-right">${t.dur}</span>
+            <div class="mt-1 flex flex-wrap items-baseline justify-between gap-2 text-xs sm:text-[13px]" style="color:var(--muted);">
+              <span>${escapeHtml(actObj.intent)}</span>
+              <span class="font-mono-meta text-[11px]" style="color:var(--muted);">磁場：${actBands}</span>
             </div>
-          </button>
-          <a href="${escapeHtml(t.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(t.artist)} - ${escapeHtml(t.name)} をApple Musicで開く" class="ext-link-tap flex-shrink-0 font-mono-meta hover:opacity-70" style="color:var(--accent);">↗</a>
-        </div>`;
+          </div>`;
+
+        const rowsHtml = actTracks.map(t => {
+          const active = selectedOrder === t.order;
+          const dim = filt && !matchesActiveFilter(t);
+          const thumb = ARTWORKS[String(t.order)]
+            ? `<img src="${ARTWORKS[String(t.order)]}" alt="${escapeHtml(t.album)}" class="sleeve-square w-11 h-11 object-cover flex-shrink-0 block" style="border-radius:0px;"/>`
+            : "";
+          return `<div id="track-row-${t.order}" class="track-row ${active ? 'track-row-active' : ''} ${dim ? 'track-row-dim' : ''} py-1.5 flex items-center justify-between gap-1.5 scroll-target">
+            <button type="button" onclick="pick(${t.order}, 'tracklist')" class="track-pick-btn flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-y-1.5 gap-x-5">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
+                <span class="font-mono-meta w-6 flex-shrink-0" style="color:${active ? 'var(--accent)' : 'var(--muted)'};">${String(t.order).padStart(2,'0')}</span>
+                ${thumb}
+                <div class="min-w-0 flex-1">
+                  <div class="font-latin text-[15px] leading-snug" style="color:var(--ink); font-weight:${active ? 600 : 400};">${escapeHtml(t.name)}</div>
+                  <div class="text-[13.5px] leading-snug mt-0.5" style="color:var(--muted);">${escapeHtml(t.artist)}</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap sm:flex-nowrap items-baseline gap-x-3 gap-y-0.5 font-mono-meta text-xs sm:text-[13px] flex-shrink-0 pl-[80px] sm:pl-0" style="color:var(--muted);">
+                <span style="color:var(--accent);">${escapeHtml(t.genre)}<span class="hidden md:inline" style="color:var(--muted);"> / ${escapeHtml(t.subgenre)}</span></span>
+                <span>${t.year}</span>
+                <span class="w-10 text-right">${t.dur}</span>
+              </div>
+            </button>
+            <a href="${escapeHtml(t.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(t.artist)} - ${escapeHtml(t.name)} をApple Musicで開く" class="ext-link-tap flex-shrink-0 font-mono-meta hover:opacity-70" style="color:var(--accent);">↗</a>
+          </div>`;
+        }).join("");
+
+        return headerHtml + rowsHtml;
       }).join("");
     }
 
@@ -1163,10 +1398,27 @@
           : "1956–2024年の時代軸（因・縁・果）と4つの磁場から、曲同士の歴史的影響と並列の縁を俯瞰します。";
       }
 
+      const axisActBtn = document.getElementById("axisAct");
+      const axisBandBtn = document.getElementById("axisBand");
+      if (axisActBtn && axisBandBtn) {
+        axisActBtn.className = "axis-tab" + (filterAxis === "act" ? " axis-tab-active" : "");
+        axisBandBtn.className = "axis-tab" + (filterAxis === "band" ? " axis-tab-active" : "");
+        axisActBtn.setAttribute("aria-selected", filterAxis === "act" ? "true" : "false");
+        axisBandBtn.setAttribute("aria-selected", filterAxis === "band" ? "true" : "false");
+      }
+
+      const axisHint = document.getElementById("filterAxisHint");
+      if (axisHint) {
+        axisHint.textContent = filterAxis === "act"
+          ? "105分を4章で辿る時間軸。幕を選ぶと、その幕で交差する「磁場」と収録曲が図に浮かび上がります。"
+          : "幕を跨いで現れる音色・系譜のグループ。磁場を選ぶと、どの「幕」に配置されているかが図と連動します。";
+      }
+
       const btnAll = document.getElementById("btnAllBands");
       if (btnAll) {
-        btnAll.style.color = highlightBand === null ? "var(--ink)" : "var(--muted)";
-        btnAll.style.borderBottomColor = highlightBand === null ? "var(--accent)" : "transparent";
+        const isAll = !hasActiveFilter();
+        btnAll.style.color = isAll ? "var(--ink)" : "var(--muted)";
+        btnAll.style.borderBottomColor = isAll ? "var(--accent)" : "transparent";
       }
 
       const netStrip = document.getElementById("netEraStrip");
@@ -1186,19 +1438,33 @@
       btnAuto.style.borderBottomColor = autoTimer ? "var(--accent)" : "transparent";
 
       document.querySelectorAll(".hit").forEach(el => el.addEventListener("click", () => pick(Number(el.dataset.order), "diagram")));
+      document.querySelectorAll(".act-hit").forEach(el => el.addEventListener("click", () => toggleAct(el.dataset.act)));
 
-      document.getElementById("sceneList").innerHTML = BANDS.map(b => {
-        const isActive = highlightBand === b.id;
-        const cnt = TRACKS.filter(t => t.band === b.id).length;
-        const shortName = b.name.replace(/の?磁場$/, "");
-        return `<button type="button" onclick="toggleBand(${b.id})" class="band-tile ${isActive ? 'band-tile-active' : ''}">
-          <div class="flex items-baseline justify-between gap-1 w-full">
-            <span class="font-mono-meta text-xs" style="color:${isActive ? 'var(--accent)' : 'var(--muted)'};">${b.code}</span>
-            <span class="font-mono-meta text-[11px]" style="color:var(--muted);">${cnt}曲</span>
-          </div>
-          <div class="text-[13px] leading-snug mt-1" style="color:${isActive ? 'var(--accent)' : 'var(--ink)'}; font-weight:${isActive ? 600 : 400};">${escapeHtml(shortName)}</div>
-        </button>`;
-      }).join("");
+      if (filterAxis === "act") {
+        document.getElementById("sceneList").innerHTML = ACTS.map(a => {
+          const isActive = highlightAct === a.key;
+          return `<button type="button" onclick="toggleAct('${a.key}')" class="band-tile ${isActive ? 'band-tile-active' : ''}">
+            <div class="flex items-baseline justify-between gap-1 w-full">
+              <span class="font-mono-meta text-xs" style="color:${isActive ? 'var(--accent)' : 'var(--muted)'};">${a.code}</span>
+              <span class="font-mono-meta text-[11px]" style="color:var(--muted);">Tr.${a.range} · ${a.dur}</span>
+            </div>
+            <div class="text-[13px] leading-snug mt-1" style="color:${isActive ? 'var(--accent)' : 'var(--ink)'}; font-weight:${isActive ? 600 : 400};">${escapeHtml(a.short)}</div>
+          </button>`;
+        }).join("");
+      } else {
+        document.getElementById("sceneList").innerHTML = BANDS.map(b => {
+          const isActive = highlightBand === b.id;
+          const cnt = TRACKS.filter(t => t.band === b.id).length;
+          const shortName = b.name.replace(/の?磁場$/, "");
+          return `<button type="button" onclick="toggleBand(${b.id})" class="band-tile ${isActive ? 'band-tile-active' : ''}">
+            <div class="flex items-baseline justify-between gap-1 w-full">
+              <span class="font-mono-meta text-xs" style="color:${isActive ? 'var(--accent)' : 'var(--muted)'};">${b.code}</span>
+              <span class="font-mono-meta text-[11px]" style="color:var(--muted);">${cnt}曲</span>
+            </div>
+            <div class="text-[13px] leading-snug mt-1" style="color:${isActive ? 'var(--accent)' : 'var(--ink)'}; font-weight:${isActive ? 600 : 400};">${escapeHtml(shortName)}</div>
+          </button>`;
+        }).join("");
+      }
 
       renderBandDrawer();
       renderDiagramMobileBar();
@@ -1214,6 +1480,7 @@
     function startAuto() {
       stopAuto();
       mode = "ring";
+      highlightAct = null;
       highlightBand = null;
       if (!selectedOrder) selectedOrder = 1;
       autoTimer = setInterval(() => {
@@ -1227,28 +1494,63 @@
 
     window.scrollToElement = scrollToElement;
 
+    window.setFilterAxis = axis => {
+      filterAxis = axis;
+      if (axis === "act" && highlightBand !== null) highlightBand = null;
+      if (axis === "band" && highlightAct !== null) highlightAct = null;
+      renderAll();
+    };
+
     window.backToTracklist = order => {
       const target = document.getElementById("track-row-" + (order || selectedOrder || 1)) || document.getElementById("tracklistSection");
       scrollToElement(target, "center");
     };
 
-    window.clearBandFilter = () => {
+    window.clearAllFilters = () => {
+      highlightAct = null;
       highlightBand = null;
       if (!selectedOrder) selectedOrder = 1;
       renderAll();
     };
+    window.clearBandFilter = window.clearAllFilters;
+
+    window.switchToBand = bandId => {
+      stopAuto();
+      filterAxis = "band";
+      highlightAct = null;
+      highlightBand = bandId;
+      const first = TRACKS.find(t => t.band === bandId);
+      if (first && (!selectedOrder || TRACKS[selectedOrder - 1].band !== bandId)) selectedOrder = first.order;
+      renderAll();
+    };
+
+    window.switchToAct = actKey => {
+      stopAuto();
+      filterAxis = "act";
+      highlightBand = null;
+      highlightAct = actKey;
+      const first = TRACKS.find(t => t.act === actKey);
+      if (first && (!selectedOrder || TRACKS[selectedOrder - 1].act !== actKey)) selectedOrder = first.order;
+      renderAll();
+    };
 
     window.focusBandFromInspector = bandId => {
-      stopAuto();
-      highlightBand = bandId;
-      renderAll();
+      window.switchToBand(bandId);
       if (isMobileView()) {
         scrollToElement(document.getElementById("diagramSection"), "start");
       }
     };
 
+    window.focusActFromInspector = (actKey, forceScroll = false) => {
+      window.switchToAct(actKey);
+      if (forceScroll || isMobileView()) {
+        scrollToElement(document.getElementById("diagramSection"), "start");
+      }
+    };
+
     window.pick = (order, source = "other") => {
-      if (source !== "band") {
+      if (source !== "filter") {
+        highlightAct = null;
         highlightBand = null;
       }
       selectedOrder = order;
@@ -1267,8 +1569,27 @@
       }
     };
 
+    window.toggleAct = actKey => {
+      stopAuto();
+      filterAxis = "act";
+      highlightBand = null;
+      const activating = highlightAct !== actKey;
+      highlightAct = activating ? actKey : null;
+      if (activating) {
+        const first = TRACKS.find(t => t.act === actKey);
+        if (first && (!selectedOrder || TRACKS[selectedOrder - 1].act !== actKey)) {
+          selectedOrder = first.order;
+        }
+      } else if (!selectedOrder) {
+        selectedOrder = 1;
+      }
+      renderAll();
+    };
+
     window.toggleBand = id => {
       stopAuto();
+      filterAxis = "band";
+      highlightAct = null;
       const activating = highlightBand !== id;
       highlightBand = activating ? id : null;
       if (activating) {
@@ -1296,6 +1617,7 @@
     document.getElementById("btnReset").addEventListener("click", () => {
       stopAuto();
       selectedOrder = 1;
+      highlightAct = null;
       highlightBand = null;
       renderAll();
     });
