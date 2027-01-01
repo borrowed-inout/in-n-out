@@ -123,16 +123,16 @@ window.IN_N_OUT_EDITIONS = [
     ],
     "covers": [
       {
-        "src": "./assets/covers/vol02_02_stories.jpg",
-        "alt": "藤田正嘉 — Stories"
+        "src": "./assets/covers/vol02_03_substantial.jpg",
+        "alt": "ハウシュカ — Substantial"
       },
       {
-        "src": "./assets/covers/vol02_07_18musicians.jpg",
-        "alt": "スティーヴ・ライヒ — Music for 18 Musicians"
+        "src": "./assets/covers/vol02_06_khali.jpg",
+        "alt": "アレハンドロ・フラノフ — KHALI"
       },
       {
-        "src": "./assets/covers/vol02_11_components.jpg",
-        "alt": "ボビー・ハッチャーソン — Components"
+        "src": "./assets/covers/vol02_15_return_to_forever.jpg",
+        "alt": "チック・コリア — Return To Forever"
       },
       {
         "src": "./assets/covers/vol02_19_loop_finding.jpg",
