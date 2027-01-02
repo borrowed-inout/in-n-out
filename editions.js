@@ -22,27 +22,27 @@ window.IN_N_OUT_EDITIONS = [
     "playlistUrl": "https://music.apple.com/jp/playlist/in-n-out-vol-01-vibraphone-mist-spiral-reed/pl.u-zZ2LuZMX3DR",
     "title": "Vibraphone, Mist & Spiral Reed",
     "tracks": 22,
-    "duration": "105:31",
-    "summary": "曇天のヴィブラフォンからシカゴの交差点、螺旋の深層ジャズ、そして深夜の霧へ。4つの幕と4つの磁場が交差する、105分半の円環ディスクガイド。",
+    "duration": "107:54",
+    "summary": "曖昧な透明からシカゴの幾何学、内省と解放のジャズ、そして冷却された霧へ。4つの幕と4つの磁場が交差する、全22曲・107:54の円環ディスクガイド。",
     "acts": [
       {
         "code": "ACT I",
-        "title": "曇天の水脈と乾いた脈動",
+        "title": "曖昧な透明、反復する脈動",
         "range": "01–05"
       },
       {
         "code": "ACT II",
-        "title": "変拍子の幾何学とシカゴの交差点",
+        "title": "リズムの幾何学、残響の回廊",
         "range": "06–11"
       },
       {
         "code": "ACT III",
-        "title": "冷たいサックスと螺旋を描く深層ジャズ",
+        "title": "内省の軌道、解放の転回形",
         "range": "12–17"
       },
       {
         "code": "ACT IV",
-        "title": "ハープの冷却と深夜の霧への着地",
+        "title": "冷却された霧、透明への回帰",
         "range": "18–22"
       }
     ],
@@ -69,7 +69,7 @@ window.IN_N_OUT_EDITIONS = [
       },
       {
         "src": "./assets/covers/vol01_16_illusions.jpg",
-        "alt": "アーサー・ブライス — Illusions"
+        "alt": "Arthur Blythe — Illusions"
       },
       {
         "src": "./assets/covers/vol01_18_slant_of_light.jpg",
