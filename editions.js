@@ -22,8 +22,8 @@ window.IN_N_OUT_EDITIONS = [
     "playlistUrl": "https://music.apple.com/jp/playlist/in-n-out-vol-01-vibraphone-mist-spiral-reed/pl.u-zZ2LuZMX3DR",
     "title": "Vibraphone, Mist & Spiral Reed",
     "tracks": 22,
-    "duration": "105:19",
-    "summary": "曇天のヴィブラフォンからシカゴの交差点、螺旋の深層ジャズ、そして深夜の霧へ。4つの幕と4つの磁場が交差する、105分の円環ディスクガイド。",
+    "duration": "105:31",
+    "summary": "曇天のヴィブラフォンからシカゴの交差点、螺旋の深層ジャズ、そして深夜の霧へ。4つの幕と4つの磁場が交差する、105分半の円環ディスクガイド。",
     "acts": [
       {
         "code": "ACT I",
@@ -54,7 +54,7 @@ window.IN_N_OUT_EDITIONS = [
       "mouse on the keys",
       "Yusef Lateef",
       "Wayne Shorter",
-      "Dorothy Ashby",
+      "Mary Lattimore & Jeff Zeigler",
       "Talk Talk",
       "Grouper"
     ],
@@ -72,8 +72,8 @@ window.IN_N_OUT_EDITIONS = [
         "alt": "アーサー・ブライス — Illusions"
       },
       {
-        "src": "./assets/covers/vol01_18_afro_harping.jpg",
-        "alt": "Dorothy Ashby — Afro-Harping"
+        "src": "./assets/covers/vol01_18_slant_of_light.jpg",
+        "alt": "Mary Lattimore & Jeff Zeigler — Slant of Light"
       }
     ]
   },
